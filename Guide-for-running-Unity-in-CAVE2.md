@@ -29,10 +29,21 @@ getReal3D for Unity for use on CAVE2 requires the following:
 
 ### Importing the getReal3D package
 
-
 ### Adding the Camera Controller
 
 
-### Adding the Camera Controller
+### Basic Interaction
+#### Default getReal3D Controller Configuration for CAVE2
+
+#### getReal3D Character Controller Prefab
+
+#### Converting a Unity Standard Character Controller
 
 ### Running on CAVE2 for the first time
+
+### Synchronizing Unity Components
+
+### Appendix A: Omicron-Unity package
+#### Omicron Manager and CAVE2 Manager
+#### Omicron Player Controller
+#### Omicron Screen Manager

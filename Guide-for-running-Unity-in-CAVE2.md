@@ -1,9 +1,11 @@
-### Overview of CAVE2
-The CAVE2(TM) Hyrbid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
+> **Last revision:** 27 April 2014</p>
+
+## Overview of CAVE2
+The CAVE2(TM) Hybid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
 [CAVE2 image]
 
-#### Tracking System and Input Devices
+### Tracking System and Input Devices
 CAVE2 using a Vicon infrared optical tracking system to track one or more tracked objects. Each object consists of a unique arrangement of retro-reflective markers. These markers allows the tracking system to determine the position and orientation of the object within CAVE2.
 [image of head tracker and/or Wand here]
 
@@ -13,7 +15,7 @@ The wand consists of a similar tracked pattern to allow the game to know the pos
 
 [controllers with button labels here]
 
-#### getReal3D for Unity
+### getReal3D for Unity
 Synchronization is done using getReal3D developed by Mechdyne. getReal3D consists of the following components:
 * getReal3D for Unity Plugin - Imported into your Unity project. This will be the focus of this guide.
 * getReal3D for Unity Launcher - Configures Unity to run and display across the CAVE2 computing cluster.
@@ -26,24 +28,28 @@ getReal3D for Unity for use on CAVE2 requires the following:
 * Unity Pro 4.2 or above (Currently tested up to 4.3.1) - getReal3D is a native code plugin requiring a Unity Pro license
 * A getReal3D license from Mechdyne is also required to run Unity standalone executables using the getReal3D plugin - _needs confirmation_
 
+## Camera Setup in CAVE2
+To setup a Unity application to display correctly in CAVE2, you will need to import a getReal3D plugin.
+* Open your Unity project and go to Assets/Import Package/Custom Packages and select the getReal3D .unitypackage and import.
+* You should now have a getReal3D folder in your assets
+* Add the getRealCameraUpdater.cs script to your main camera
+ * You should not attached anything or directly move the Main Camera GameObject or create any child objects.
+ * If you need to have something attached to the camera, create a new GameObject and make the Main Camera GameObject a child of that one. You can safely add scripts or move the parent GameObject of the Main Camera.
 
-### Importing the getReal3D package
+[Example image of a CameraController Gameobject]
 
-### Adding the Camera Controller
+## Basic Interaction
+### Default getReal3D Controller Configuration for CAVE2
 
+### getReal3D Character Controller Prefab
 
-### Basic Interaction
-#### Default getReal3D Controller Configuration for CAVE2
+### Converting a Unity Standard Character Controller
 
-#### getReal3D Character Controller Prefab
+## Running on CAVE2 for the first time
 
-#### Converting a Unity Standard Character Controller
+## Synchronizing Unity Components
 
-### Running on CAVE2 for the first time
-
-### Synchronizing Unity Components
-
-### Appendix A: Omicron-Unity package
-#### Omicron Manager and CAVE2 Manager
-#### Omicron Player Controller
-#### Omicron Screen Manager
+## Appendix A: Omicron-Unity package
+### Omicron Manager and CAVE2 Manager
+### Omicron Player Controller
+### Omicron Screen Manager

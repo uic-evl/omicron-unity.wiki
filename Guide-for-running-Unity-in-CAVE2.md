@@ -25,8 +25,12 @@ Synchronization is done using getReal3D developed by Mechdyne. getReal3D consist
 getReal3D for Unity for use on CAVE2 requires the following:
 * Microsoft Windows XP or Windows 7 (preferred)
 * DirectX 9.0c or above
-* Unity Pro 4.2 or above (Currently tested up to 4.3.1) - getReal3D is a native code plugin requiring a Unity Pro license
-* A getReal3D license from Mechdyne is also required to run Unity standalone executables using the getReal3D plugin - _needs confirmation_
+* Unity Pro 4.2 or above (Currently tested up to 4.3.4) - getReal3D is a native code plugin requiring a Unity Pro license
+
+For development on a personal machine:
+* After getReal3D hooks are added for CAVE2, you will have to use Unity Pro since the native code functions will cause an error in the free version
+* A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization
+* Otherwise you can develop within a Unity Pro editor
 
 ## Camera Setup in CAVE2
 To setup a Unity application to display correctly in CAVE2, you will need to import a getReal3D plugin.
@@ -41,6 +45,8 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 ## Basic Interaction
 ### Default getReal3D Controller Configuration for CAVE2
 
+[Image of tracked Xbox 360 controller]
+
 ### getReal3D Character Controller Prefab
 
 ### Converting a Unity Standard Character Controller
@@ -52,4 +58,4 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 ## Appendix A: Omicron-Unity package
 ### Omicron Manager and CAVE2 Manager
 ### Omicron Player Controller
-### Omicron Screen Manager
+### CAVE2 Screen Simulator

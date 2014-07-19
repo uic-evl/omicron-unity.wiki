@@ -61,6 +61,43 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 
 ## Synchronizing Unity Components
 
+CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detections, and particle systems.
+
+getReal3D provides synchronization through two methods using the ClusterView script: Serialization and Remote Procedure Calls (RPC).
+
+### Serialization
+```
+// Standard getReal3D Code Block ----------------------------------------------
+getReal3D.ClusterView clusterView;
+public void Awake()
+{
+	// Adds a cluster view to this script
+	clusterView = gameObject.AddComponent<getReal3D.ClusterView>();
+	clusterView.observed = this;
+}
+public void OnSerializeClusterView(getReal3D.ClusterStream stream)
+{
+	// These variables are constantly synced across the cluster
+	// and are based on input events handled in Update()
+	stream.Serialize( ref myVariable);
+}
+// ----------------------------------------------------------------------------
+```
+
+Above is my generic cut-and-paste code block for adding scripting synchronization. In Awake() the getReal3D ClusterView object is added to this gameobject and observed is set to this (i.e. the script). If this object also moves in the world, you may also want to add an additional ClusterView observing this object's transform.
+
+Note: If you have multiple scripts that need to be synchronized in the same gameObject, it may be better to manually add a ClusterView to the gameObject from the Inspector.
+
+```
+gameObject.AddComponent<getReal3D.ClusterView>().observed = transform;
+```
+
+### RPC Calls
+
+### Organizing You Scripts for Serialization for RPC
+
+[Also explain choosing one over the other]
+
 ## Appendix A: Omicron-Unity package
 ### OmicronManager and CAVE2Manager
 

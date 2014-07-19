@@ -1,7 +1,11 @@
-> **Last revision:** 27 April 2014</p>
+> **Last revision:** 19 July 2014</p>
+
+**Unity Version:** 4.3.4
+
+**getReal3D Version:** 2.2.1 build 493
 
 ## Overview of CAVE2
-The CAVE2(TM) Hybid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
+The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
 [CAVE2 image]
 
@@ -45,7 +49,7 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 ## Basic Interaction
 ### Default getReal3D Controller Configuration for CAVE2
 
-[Image of tracked Xbox 360 controller]
+[Image of default getReal button mappings for PS3, Wand, Xbox]
 
 ### getReal3D Character Controller Prefab
 
@@ -53,9 +57,22 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 
 ## Running on CAVE2 for the first time
 
+[getReal3D launcher image + config description]
+
 ## Synchronizing Unity Components
 
 ## Appendix A: Omicron-Unity package
 ### Omicron Manager and CAVE2 Manager
+
+[Image of Omicron button mappings for PS3, Wand, Xbox]
+
 ### Omicron Player Controller
 ### CAVE2 Screen Simulator
+
+## Specific Examples
+### Particle Systems
+Depending on what you're using a particle system for, you may or may not use a cluster view. For a fly-by starfield or dust storm the performance cost of syncing the particles may be too high.
+
+Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. half the viewport). Considering a viewport is a single display in CAVE2, if you want a large particle cloud filling up the scene you will need to set this to a larger value like 20.
+
+[Image of Particle System Renderer tab]

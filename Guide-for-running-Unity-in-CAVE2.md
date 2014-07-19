@@ -62,12 +62,29 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 ## Synchronizing Unity Components
 
 ## Appendix A: Omicron-Unity package
-### Omicron Manager and CAVE2 Manager
+### OmicronManager and CAVE2Manager
 
-[Image of Omicron button mappings for PS3, Wand, Xbox]
+The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs).
+
+The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
+
+[Image CAVE2Manager in inspector]
+
+Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
+
+[Image of Prefab]
 
 ### Omicron Player Controller
+
+[Image of Player controller in scene with GUI]
+
 ### CAVE2 Screen Simulator
+
+[Image of CAVE2 Screen Simulator in scene]
+
+### Wand Script
+
+[Detailed description of wand script and how components are synced]
 
 ## Specific Examples
 ### Particle Systems

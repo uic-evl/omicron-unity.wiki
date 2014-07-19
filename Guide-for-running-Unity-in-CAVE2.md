@@ -86,17 +86,53 @@ public void OnSerializeClusterView(getReal3D.ClusterStream stream)
 
 Above is my generic cut-and-paste code block for adding scripting synchronization. In Awake() the getReal3D ClusterView object is added to this gameobject and observed is set to this (i.e. the script). If this object also moves in the world, you may also want to add an additional ClusterView observing this object's transform.
 
-Note: If you have multiple scripts that need to be synchronized in the same gameObject, it may be better to manually add a ClusterView to the gameObject from the Inspector.
-
 ```
 gameObject.AddComponent<getReal3D.ClusterView>().observed = transform;
 ```
 
+Note: If you have multiple scripts that need to be synchronized in the same gameObject, it may be better to manually add a ClusterView to the gameObject from the Inspector.
+
+OnSerializeClusterView() streams the state of serialized variables from the master node to the client nodes. This is the easiest and quickest way to make sure variables in your scripts are synchronized across CAVE2. The drawback of this is that these variables are updated multiple times per frame and can reduce performance. The alternative is using RPC calls to send messages from the master to the clients as needed.
+
+The following variable types and be serialized:
+* Primitive types: bool, byte, char, short, int, uint, float, string
+* Unity types: Vector2, Vector3, Quaternion, Color, Color32
+* getReal3D types: ClusterView
+
 ### RPC Calls
+Note: The following code example is using Omicron input rather than getReal3D.
+```
+void Update()
+{
+	if( getReal3D.Cluster.isMaster )
+	{
+		// Checking inputs should only be done on master node
+		if( cave2Manager.getWand(wandID).GetButtonDown(CAVE2Manager.Button.Button3) )
+		{
+			// Check if getReal3D is enabled (i.e. Running on a getReal3D supported platform)
+			if( clusterView )
+				clusterView.RPC ("Fire",0);
+			else
+				Fire(0);
+		}
+	}
+}
 
-### Organizing You Scripts for Serialization for RPC
+[getReal3D.RPC]
+void Fire( int weaponType )
+{
+	...
+}
+```
 
-[Also explain choosing one over the other]
+The previous code block shows how you should organize your scripts for CAVE2. In Update functions and Physics callbacks (i.e. OnCollisionEnter or OnTriggerEnter), you should have two sections of code. One that only runs on the master node (contained in the isMaster if) and the other than runs on all nodes.
+
+In that example on Update() we're checking the input of the wand on the master node. If the button 3 is pressed, we call the Fire() function one of two ways. The first one checks if Unity is currently running with a Unity Pro license and on Windows. As getReal3D is a Windows-based native library, clusterView.RPC() will only be called on a Windows platform using Unity Pro. The else allows you to still test your scripts on a non-Windows machine or the free version of Unity.
+
+RPC allow the following types to be passed as parameters:
+* Primitive types: bool, byte, char, short, int, uint, float, string
+* Unity types: Vector2, Vector3, Quaternion, Color, Color32
+* getReal3D types: ClusterView
 
 ## Appendix A: Omicron-Unity package
 ### OmicronManager and CAVE2Manager

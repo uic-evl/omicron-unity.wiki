@@ -1,6 +1,6 @@
-> **Last revision:** 19 July 2014</p>
+> **Last revision:** 2 August 2014</p>
 
-**Unity Version:** 4.3.4
+**Unity Version:** 4.5.2
 
 **getReal3D Version:** 2.2.1 build 493
 
@@ -32,9 +32,21 @@ getReal3D for Unity for use on CAVE2 requires the following:
 * Unity Pro 4.2 or above (Currently tested up to 4.3.4) - getReal3D is a native code plugin requiring a Unity Pro license
 
 For development on a personal machine:
-* After getReal3D hooks are added for CAVE2, you will have to use Unity Pro since the native code functions will cause an error in the free version
 * A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization
-* Otherwise you can develop within a Unity Pro editor
+* You can still develop a CAVE2 application without a Unity Pro license or Windows operating system (you will still need a copy of the getReal3D plugin)
+* Most getReal3D functions will work fine without a valid getReal3D environment (i.e. Windows with Unity Pro) some common examples include:
+ * getReal3D.Cluster.isMaster
+ * getReal3D.ClusterView.Instantiate
+ * getReal3D.ClusterView.Destroy
+
+* However any scripts using a ClusterView component for RPC calls will not work. Here is a workaround:
+```
+if( Application.HasProLicense() && Application.platform == RuntimePlatform.WindowsPlayer )
+	clusterView.RPC("InitializeJoints", jointCount);
+else
+	InitializeJoints(jointCount);
+```
+Simply checking if 'clusterView != null' is not enough if using the free version of Unity.
 
 ## Camera Setup in CAVE2
 To setup a Unity application to display correctly in CAVE2, you will need to import a getReal3D plugin.
@@ -43,6 +55,7 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 * Add the getRealCameraUpdater.cs script to your main camera
  * You should not attached anything or directly move the Main Camera GameObject or create any child objects.
  * If you need to have something attached to the camera, create a new GameObject and make the Main Camera GameObject a child of that one. You can safely add scripts or move the parent GameObject of the Main Camera.
+ * Also you should not use 'Camera.main' in your scripts. I suggest you tag your parent 'CameraController' object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
 
 [Example image of a CameraController Gameobject]
 
@@ -107,10 +120,12 @@ void Update()
 	if( getReal3D.Cluster.isMaster )
 	{
 		// Checking inputs should only be done on master node
+		// The getReal3D equivalent would look like:
+		// if( getReal3D.Input.GetButton("Fire")	)
 		if( cave2Manager.getWand(wandID).GetButtonDown(CAVE2Manager.Button.Button3) )
 		{
 			// Check if getReal3D is enabled (i.e. Running on a getReal3D supported platform)
-			if( clusterView )
+			if( Application.HasProLicense() && Application.platform == RuntimePlatform.WindowsPlayer )
 				clusterView.RPC ("Fire",0);
 			else
 				Fire(0);

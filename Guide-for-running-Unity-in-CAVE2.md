@@ -59,10 +59,13 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
 
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CameraController.png)
 
+At this point you should have a viewable application in CAVE2. You won't be able to interact or move in the environment, but you should be able to view your scene across all 72 displays.
+
 ## Basic Interaction
 ### Default getReal3D Controller Configuration for CAVE2
 
-[Image of default getReal button mappings for PS3, Wand, Xbox]
+
+|PS3|Xbox|TrackD|getReal3D|Omicron|
 
 ### getReal3D Character Controller Prefab
 

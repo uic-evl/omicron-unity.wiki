@@ -7,7 +7,7 @@
 ## Overview of CAVE2
 The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
-[CAVE2 image]
+![CAVE2 Coordinate System also showing tracking cameras and speakers](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png)
 
 ### Tracking System and Input Devices
 CAVE2 using a Vicon infrared optical tracking system to track one or more tracked objects. Each object consists of a unique arrangement of retro-reflective markers. These markers allows the tracking system to determine the position and orientation of the object within CAVE2.
@@ -64,12 +64,73 @@ At this point you should have a viewable application in CAVE2. You won't be able
 ## Basic Interaction
 ### Default getReal3D Controller Configuration for CAVE2
 
+The following button mappings can be customized based on how the respective systems are configured, but these are the defaults for getReal3D and CAVE2 in general.
 
-|PS3|Xbox|TrackD|getReal3D|Omicron|
+PS3|Xbox|TrackD|getReal3D|Omicron
+|---|---|---|---|---|
+Left Analog -L +R|Same as PS3|1|Strafe|Analog 2
+Left Analog -U +D|Same as PS3|2|Forward|Analog 1
+Right Analog -L +R|Same as PS3|3|Yaw|Analog 0
+Right Analog -U +D|Same as PS3|4|Pitch|Analog 3
+Circle|B|1|WandButton|Button 2
+Square|X|2|ChangeWand|Button 4
+Cross|A|3|Reset|Button 3
+Triangle|Y|4|Jump|Button 1
+R1|RB|5|WandLook|Button 8
+L1|LB|6|NavSpeed|Button 5
+L3|L3|9|-|Button 6
+R3|R3|10|-|Button 9
+Select|Back|11|-|Special Button 1
+Start|Start|12|-|Special Button 2
+LT|LT|-|-|Analog 4
+RT|RT|-|-|Analog 5
+DPad Up|DPad Up|-|-|ButtonUp
+DPad Down|DPad Down|-|-|ButtonDown
+DPad Left|DPad Left|-|-|ButtonLeft
+DPad Right|DPad Right|-|-|ButtonRight
 
 ### getReal3D Character Controller Prefab
 
+To quickly fly around your scene in CAVE2, you can use getReal3D's provided character controller prefab (Assets/getReal3D/Prefabs/getRealPlayerController.prefab).
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getRealPlayerController.jpg)
+
+getRealPlayerController in the Unity editor showing the head (yellow) and wand (red)
+
+There are a number of scripts to handle getReal3D's standard navigation:
+* getRealWalkthruController - Joystick FPS style navigation with collision detection and gravity
+* getRealAimAndGoController - Free fly version of the getRealWalkthruController
+* getRealWandDriveController - Uses the controller mocap to drive (Standard CAVE2 Wand navigation)
+* getRealWandLook
+* getRealJoyLook
+
+More details on these can be found in Mechdyne's getReal3D Developer Guide
+
 ### Converting a Unity Standard Character Controller
+If you already have an existing player controller you want to convert for use in getReal3D, there are two basic steps - mapping the controls and managing the camera look.
+
+For this example, we're going to look at the Unity Character Controller Standard Asset.
+
+**getReal3D has its own copy of FPSInputController.js, so if you made modifications to that file create a backup**
+
+#### Remapping Inputs
+In order to use the controller in getReal3D/CAVE2 you'll need to replace Unity's Input functions with getReal3D versions. The functions are the same so you just need to replace Input with getReal3D.Input. Here are some suggestions - see the getReal configuration or the above table to make adjustments depending on what interaction you're looking for.
+
+In FPSInputController.js:
+* Change Input.GetAxis(“Horizontal”) to getReal3D.Input.GetAxis(“Strafe”)
+* Change Input.GetAxis(“Vertical”) to  getReal3D.Input.GetAxis(“Forward”)
+* Change Input.GetButton(“Jump”) to  getReal3D.Input.GetButton(“Jump”)
+
+In MouseLook.js (Assets/Standard Assets/Character Controllers/Sources/Scripts)
+* Change Input.GetAxis(“Mouse X”) to  getReal3D.Input.GetAxis(“Yaw”)
+* Change Input.GetAxis(“Mouse Y”) to  getReal3D.Input.GetAxis(“Pitch”)
+
+Button Mappings:
+* Change Input.GetKeyDown(“q”) to  getReal3D.Input.GetButtonDown(“ChangeWand”)
+* Change Input.GetKeyDown(“e”) to  getReal3D.Input.GetButtonDown(“Reset”)
+* Input.GetMouseButtonDown(0) to getReal3D.Input.GetButtonDown(“WandButton”)
+
+Like Unity's Input API, there are also corresponding GetButton for hold and GetButtonUp for release events.
 
 ## Running on CAVE2 for the first time
 
@@ -152,6 +213,11 @@ RPC allow the following types to be passed as parameters:
 * Unity types: Vector2, Vector3, Quaternion, Color, Color32
 * getReal3D types: ClusterView
 
+### Testing Offline
+
+#### getReal3D Editor Config
+
+
 ## Appendix A: Omicron-Unity package
 ### OmicronManager and CAVE2Manager
 
@@ -166,6 +232,8 @@ Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager pr
 [Image of Prefab]
 
 ### Omicron Player Controller
+
+We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2. For getReal3D v2.x it was possible to keep getReal3D libraries on the free version. Most functionality would be disabled, but applications would still build and run. As of early 2015, getReal3D v3.0 does not allow this, as API commands like isMaster now throw errors.
 
 [Image of Player controller in scene with GUI]
 
@@ -184,3 +252,10 @@ Depending on what you're using a particle system for, you may or may not use a c
 Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. half the viewport). Considering a viewport is a single display in CAVE2, if you want a large particle cloud filling up the scene you will need to set this to a larger value like 20.
 
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/ParticleSystem.png)
+
+### Customizing the Camera
+Some applications may require multiple depth layers on their cameras to deal with z-fighting or viewing a very large scene. For example a space scene where there's a space ship 10 meters from the camera and a full scale planet 100,000,000 meters in the background.
+
+For a regular Unity application you would use multiple camera with different clipping planes, depth layers, and clear flags. Since getReal3D's camera updater controls the viewer centered perspective and stereoscopic, there are limited things you can do with the camera. However, we've come up with a few tools to help with some of these issues.
+
+#### Depth Levels and Clipping Planes

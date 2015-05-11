@@ -1,8 +1,8 @@
-> **Last revision:** 2 August 2014</p>
+> **Last revision:** 11 May 2015</p>
 
-**Unity Version:** 4.5.2
+**Unity Version:** 4.5/4.6
 
-**getReal3D Version:** 2.2.1 build 493
+**getReal3D Version:** 2.2.2 build 532
 
 ## Overview of CAVE2
 The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
@@ -15,9 +15,9 @@ CAVE2 using a Vicon infrared optical tracking system to track one or more tracke
 
 Typically there are at least two objects that are tracked in CAVE2: The head and a wand controller. The head tracker is used to calculate the viewing perspective in CAVE2 allowing for an immersive virtual reality experience. Objects within the virtual space will be drawn at 1:1 scale and displayed based on the position of the tracked user.
 
-The wand consists of a similar tracked pattern to allow the game to know the position and orientation of the user's hand. The wand can also has a series of buttons and analog controls for user input. Currently CAVE2 uses Xbox 360, PS3 Six-axis, or the PS3 Navigation controllers.
+The wand consists of a similar tracked pattern to allow the game to know the position and orientation of the user's hand. The wand can also has a series of buttons and analog controls for user input. Currently CAVE2 uses Xbox 360, PS3 Six-axis, or the PS3 Navigation controllers. CAVE2 uses the [Omicron Input Abstraction Library](https://github.com/uic-evl/omicron) to combine mocap and controller data into a single 'wand' event. Additional details on Omicron's [XInputService](https://github.com/uic-evl/omicron/wiki/XInputService) which manages the button mappings.
 
-[controllers with button labels here]
+![CAVE2 PS3 Navigation Controller Button Mappings](https://camo.githubusercontent.com/1b5abe179ac0396b3bf49f67540a6da96f72a1e4/68747470733a2f2f7261772e6769746875622e636f6d2f77696b692f7569632d65766c2f6f6d6567616c69622f4576656e745265666572656e63652f436170747572652e504e47)
 
 ### getReal3D for Unity
 Synchronization is done using getReal3D developed by Mechdyne. getReal3D consists of the following components:

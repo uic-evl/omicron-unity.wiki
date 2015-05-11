@@ -57,7 +57,7 @@ To setup a Unity application to display correctly in CAVE2, you will need to imp
  * If you need to have something attached to the camera, create a new GameObject and make the Main Camera GameObject a child of that one. You can safely add scripts or move the parent GameObject of the Main Camera.
  * Also you should not use 'Camera.main' in your scripts. I suggest you tag your parent 'CameraController' object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
 
-[Example image of a CameraController Gameobject]
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CameraController.png)
 
 ## Basic Interaction
 ### Default getReal3D Controller Configuration for CAVE2
@@ -113,7 +113,7 @@ The following variable types and be serialized:
 * getReal3D types: ClusterView
 
 ### RPC Calls
-Note: The following code example is using Omicron input rather than getReal3D.
+Note: The following code example is using Omicron input rather than getReal3D, but the syntax is similar.
 ```
 void Update()
 {
@@ -180,4 +180,4 @@ Depending on what you're using a particle system for, you may or may not use a c
 
 Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. half the viewport). Considering a viewport is a single display in CAVE2, if you want a large particle cloud filling up the scene you will need to set this to a larger value like 20.
 
-[Image of Particle System Renderer tab]
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/ParticleSystem.png)

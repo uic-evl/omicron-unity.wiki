@@ -29,7 +29,7 @@ Synchronization is done using getReal3D developed by Mechdyne. getReal3D consist
 getReal3D for Unity for use on CAVE2 requires the following:
 * Microsoft Windows XP or Windows 7 (preferred)
 * DirectX 9.0c or above
-* Unity Pro 4.2 or above (Currently tested up to 4.3.4) - getReal3D is a native code plugin requiring a Unity Pro license
+* Unity Pro 4.2 or above (Currently tested up to 4.6.x) - getReal3D is a native code plugin requiring a Unity Pro license
 
 For development on a personal machine:
 * A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization
@@ -64,7 +64,7 @@ At this point you should have a viewable application in CAVE2. You won't be able
 ## Basic Interaction
 ### Default getReal3D Controller Configuration for CAVE2
 
-The following button mappings can be customized based on how the respective systems are configured, but these are the defaults for getReal3D and CAVE2 in general.
+The following button mappings can be customized based on how the respective systems are configured, but these are the defaults for getReal3D and CAVE2 in general. Xbox mappings are based on default Windows XInput configurations. PS3 is based on XInput 360 mapping via BetterDS3.
 
 PS3|Xbox|TrackD|getReal3D|Omicron
 |---|---|---|---|---|

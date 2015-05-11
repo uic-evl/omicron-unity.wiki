@@ -136,7 +136,8 @@ Like Unity's Input API, there are also corresponding GetButton for hold and GetB
 
 [getReal3D launcher image + config description]
 
-## Synchronizing Unity Components
+## Synchronizing Unity Components (getReal3D v2.x)
+* Note this section will soon be replaced with the getReal3D v3.0 version. 2.x section will be added to the appendix.
 
 CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detections, and particle systems.
 

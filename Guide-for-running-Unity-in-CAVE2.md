@@ -1,8 +1,8 @@
-> **Last revision:** 11 May 2015</p>
+> **Last revision:** 13 May 2015</p>
 
-**Unity Version:** 4.5/4.6
+**Unity Version:** 4.6
 
-**getReal3D Version:** 2.2.2 build 532
+**getReal3D Version:** 2.2.2 build 532 / 3.0 build 574
 
 ## Overview of CAVE2
 The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
@@ -82,8 +82,8 @@ L3|L3|9|-|Button 6
 R3|R3|10|-|Button 9
 Select|Back|11|-|Special Button 1
 Start|Start|12|-|Special Button 2
-LT|LT|-|-|Analog 4
-RT|RT|-|-|Analog 5
+L2|LT|-|-|Analog 4 / Button 7
+R2|RT|-|-|Analog 5
 DPad Up|DPad Up|-|-|ButtonUp
 DPad Down|DPad Down|-|-|ButtonDown
 DPad Left|DPad Left|-|-|ButtonLeft
@@ -215,9 +215,29 @@ RPC allow the following types to be passed as parameters:
 * getReal3D types: ClusterView
 
 ### Testing Offline
+This section has a few useful tips for testing either on development system, or just testing the application on the CAVE2 head node.
 
 #### getReal3D Editor Config
+The editor_config.xml (Assets/getReal3D/Resources) contains the getReal configuration used when running you Unity application from the editor. At least while testing on just the head node using the tracking system (with the head tracker typically on a tripod in CAVE2), the default editor config has a number of offsets that moves the camera perspective away from the head position.
 
+This can be found on ~line 28 under Devices:
+```
+<devices>
+    <tracker key="4126">
+      <head index="0" y="5.5"/>
+      <left_eye  x="-1.375"/>
+      <right_eye x=" 1.375"/>
+      <wand index="1" y="3.5" z="1"/>
+    </tracker>
+    <controller key="4127"/>
+</devices>
+```
+
+At least for CAVE2 testing, it may be useful to set the head y ="0" as well as the wand y and z. Also that for CAVE2 the current tracking objects are as follows:
+
+* Head_Tracker (Head 0)
+* Xbox360 (Wand 1)
+* Wand_Batman (Wand 2 - Default PS3 Navigation controller for CAVE2)
 
 ## Appendix A: Omicron-Unity package
 ### OmicronManager and CAVE2Manager

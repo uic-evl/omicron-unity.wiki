@@ -111,7 +111,7 @@ If you already have an existing player controller you want to convert for use in
 
 For this example, we're going to look at the Unity Character Controller Standard Asset.
 
-**getReal3D has its own copy of FPSInputController.js, so if you made modifications to that file create a backup**
+**getReal3D has its own copy of CharacterMotor.js, so if you made modifications to that file create a backup**
 
 #### Remapping Inputs
 In order to use the controller in getReal3D/CAVE2 you'll need to replace Unity's Input functions with getReal3D versions. The functions are the same so you just need to replace Input with getReal3D.Input. Here are some suggestions - see the getReal configuration or the above table to make adjustments depending on what interaction you're looking for.

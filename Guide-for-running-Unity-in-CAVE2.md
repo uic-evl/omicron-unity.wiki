@@ -160,7 +160,7 @@ void Start()
 It may also be useful to make sure the script which sets the Random seed is called before a script that uses it. This can be done using the [Script Execution Order Settings](http://docs.unity3d.com/Manual/class-ScriptExecution.html) under Edit > Project Settings > Script Execution Order.
 
 ### RPC Calls
-Classes using RPC calls must inherit the getReal3D.MonoBehaviourWithRpc class.
+Classes using RPC calls must inherit the getReal3D.MonoBehaviourWithRpc class. Unlike v2.0, RPC function names must be unique across your entire application.
 
 ```
 public class ToggleUsingKeyboard : getReal3D.MonoBehaviourWithRpc

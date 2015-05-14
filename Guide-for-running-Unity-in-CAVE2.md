@@ -78,16 +78,18 @@ Cross|A|3|Reset|Button 3
 Triangle|Y|4|Jump|Button 1
 R1|RB|5|WandLook|Button 8
 L1|LB|6|NavSpeed|Button 5
-L3|L3|9|-|Button 6
-R3|R3|10|-|Button 9
-Select|Back|11|-|Special Button 1
-Start|Start|12|-|Special Button 2
+L3|L3|9|L3*|Button 6
+R3|R3|10|R3*|Button 9
+Select|Back|11|Back*|Special Button 1
+Start|Start|12|Start*|Special Button 2
 L2|LT|-|-|Analog 4 / Button 7
 R2|RT|-|-|Analog 5
 DPad Up|DPad Up|-|-|ButtonUp
 DPad Down|DPad Down|-|-|ButtonDown
 DPad Left|DPad Left|-|-|ButtonLeft
 DPad Right|DPad Right|-|-|ButtonRight
+
+* * Additional inputs added to the CAVE2 config that are not part of the default getReal3D configuration.
 
 ### getReal3D Character Controller Prefab
 
@@ -136,10 +138,133 @@ Like Unity's Input API, there are also corresponding GetButton for hold and GetB
 
 [getReal3D launcher image + config description]
 
-## Synchronizing Unity Components (getReal3D v2.x)
-* Note this section will soon be replaced with the getReal3D v3.0 version. 2.x section will be added to the appendix.
+## Synchronizing Unity Components (getReal3D v3.0)
+CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detection, and particle systems.
 
-CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detections, and particle systems.
+
+getReal3D prior to v3.0 provided synchronization through two methods using the ClusterView script: Serialization and Remote Procedure Calls (RPC). Details on this has been left as Appendix B later in this document.
+
+
+Version 3.0 handles most synchronizations automatically. A few exceptions are 2D GUI windows and keyboard/mouse inputs from the master node game window. Specific synchronization issues like this can be handed using RPC calls.
+
+### Random
+As system clocks can differ across cluster nodes, Unity's Random function can have different results per machine causing synchronization issues such as objects appear/disappearing between display nodes. One solution to this is to specify the random seed in Unity.
+
+```
+void Start()
+{
+   Random.seed = 13;
+}
+```
+
+It may also be useful to make sure the script which sets the Random seed is called before a script that uses it. This can be done using the [Script Execution Order Settings](http://docs.unity3d.com/Manual/class-ScriptExecution.html) under Edit > Project Settings > Script Execution Order.
+
+### RPC Calls
+Classes using RPC calls must inherit the getReal3D.MonoBehaviourWithRpc class.
+
+```
+public class ToggleUsingKeyboard : getReal3D.MonoBehaviourWithRpc
+{
+  public GameObject target;
+  public KeyCode keyCode;
+  void Update()
+  {
+    if(target != null && getReal3D.Cluster.isMaster &&                 
+       UnityEngine.Input.GetKeyDown(keyCode)) {
+      getReal3D.RpcManager.call("toggleActive"); // RPC call with no parameters
+
+      getReal3D.RpcManager.call("setParam", true, Vector3.up); // RPC call with two parameters
+    }
+  }
+  [getReal3D.RPC]
+  void toggleActive()
+  {
+    target.SetActive(!target.activeSelf);
+  }
+
+  [getReal3D.RPC]
+  void setParam(bool b, Vector3 v)
+  {
+    ....
+  }
+}
+```
+
+RPC allow the following types to be passed as parameters:
+* Primitive types: **enum**, bool, byte, char, short, int, uint, float, string
+* Unity types: Vector2, Vector3, Quaternion, Color, Color32
+* Enum is a new type supported in v3.0
+
+### Testing Offline
+This section has a few useful tips for testing either on development system, or just testing the application on the CAVE2 head node.
+
+#### getReal3D Editor Config
+The editor_config.xml (Assets/getReal3D/Resources) contains the getReal configuration used when running you Unity application from the editor. At least while testing on just the head node using the tracking system (with the head tracker typically on a tripod in CAVE2), the default editor config has a number of offsets that moves the camera perspective away from the head position.
+
+This can be found on ~line 28 under Devices:
+```
+<devices>
+    <tracker key="4126">
+      <head index="0" y="5.5"/>
+      <left_eye  x="-1.375"/>
+      <right_eye x=" 1.375"/>
+      <wand index="1" y="3.5" z="1"/>
+    </tracker>
+    <controller key="4127"/>
+</devices>
+```
+
+At least for CAVE2 testing, it may be useful to set the head y ="0" as well as the wand y and z. Also that for CAVE2 the current tracking objects are as follows:
+
+* Head_Tracker (Head 0)
+* Xbox360 (Wand 1)
+* Wand_Batman (Wand 2 - Default PS3 Navigation controller for CAVE2)
+
+## Appendix A: Omicron-Unity package
+### OmicronManager and CAVE2Manager
+
+The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs).
+
+The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
+
+[Image CAVE2Manager in inspector]
+
+Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
+
+[Image of Prefab]
+
+### Omicron Player Controller
+
+We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2. For getReal3D v2.x it was possible to keep getReal3D libraries on the free version. Most functionality would be disabled, but applications would still build and run. As of early 2015, getReal3D v3.0 does not allow this, as API commands like isMaster now throw errors.
+
+[Image of Player controller in scene with GUI]
+
+### CAVE2 Screen Simulator
+
+[Image of CAVE2 Screen Simulator in scene]
+
+### Wand Script
+
+[Detailed description of wand script and how components are synced]
+
+## Specific Examples
+### Particle Systems
+Depending on what you're using a particle system for, you may or may not use a cluster view. For a fly-by starfield or dust storm the performance cost of syncing the particles may be too high.
+
+Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. half the viewport). Considering a viewport is a single display in CAVE2, if you want a large particle cloud filling up the scene you will need to set this to a larger value like 20.
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/ParticleSystem.png)
+
+### Customizing the Camera
+Some applications may require multiple depth layers on their cameras to deal with z-fighting or viewing a very large scene. For example a space scene where there's a space ship 10 meters from the camera and a full scale planet 100,000,000 meters in the background.
+
+For a regular Unity application you would use multiple camera with different clipping planes, depth layers, and clear flags. Since getReal3D's camera updater controls the viewer centered perspective and stereoscopic, there are limited things you can do with the camera. However, we've come up with a few tools to help with some of these issues.
+
+#### Depth Levels and Clipping Planes
+[clippy and depth stuff]
+
+## Appendix B: Synchronizing Unity Components (getReal3D v2.x)
+CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detection, and particle systems.
 
 getReal3D provides synchronization through two methods using the ClusterView script: Serialization and Remote Procedure Calls (RPC).
 
@@ -213,70 +338,3 @@ RPC allow the following types to be passed as parameters:
 * Primitive types: bool, byte, char, short, int, uint, float, string
 * Unity types: Vector2, Vector3, Quaternion, Color, Color32
 * getReal3D types: ClusterView
-
-### Testing Offline
-This section has a few useful tips for testing either on development system, or just testing the application on the CAVE2 head node.
-
-#### getReal3D Editor Config
-The editor_config.xml (Assets/getReal3D/Resources) contains the getReal configuration used when running you Unity application from the editor. At least while testing on just the head node using the tracking system (with the head tracker typically on a tripod in CAVE2), the default editor config has a number of offsets that moves the camera perspective away from the head position.
-
-This can be found on ~line 28 under Devices:
-```
-<devices>
-    <tracker key="4126">
-      <head index="0" y="5.5"/>
-      <left_eye  x="-1.375"/>
-      <right_eye x=" 1.375"/>
-      <wand index="1" y="3.5" z="1"/>
-    </tracker>
-    <controller key="4127"/>
-</devices>
-```
-
-At least for CAVE2 testing, it may be useful to set the head y ="0" as well as the wand y and z. Also that for CAVE2 the current tracking objects are as follows:
-
-* Head_Tracker (Head 0)
-* Xbox360 (Wand 1)
-* Wand_Batman (Wand 2 - Default PS3 Navigation controller for CAVE2)
-
-## Appendix A: Omicron-Unity package
-### OmicronManager and CAVE2Manager
-
-The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs).
-
-The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
-
-[Image CAVE2Manager in inspector]
-
-Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
-
-[Image of Prefab]
-
-### Omicron Player Controller
-
-We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2. For getReal3D v2.x it was possible to keep getReal3D libraries on the free version. Most functionality would be disabled, but applications would still build and run. As of early 2015, getReal3D v3.0 does not allow this, as API commands like isMaster now throw errors.
-
-[Image of Player controller in scene with GUI]
-
-### CAVE2 Screen Simulator
-
-[Image of CAVE2 Screen Simulator in scene]
-
-### Wand Script
-
-[Detailed description of wand script and how components are synced]
-
-## Specific Examples
-### Particle Systems
-Depending on what you're using a particle system for, you may or may not use a cluster view. For a fly-by starfield or dust storm the performance cost of syncing the particles may be too high.
-
-Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. half the viewport). Considering a viewport is a single display in CAVE2, if you want a large particle cloud filling up the scene you will need to set this to a larger value like 20.
-
-![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/ParticleSystem.png)
-
-### Customizing the Camera
-Some applications may require multiple depth layers on their cameras to deal with z-fighting or viewing a very large scene. For example a space scene where there's a space ship 10 meters from the camera and a full scale planet 100,000,000 meters in the background.
-
-For a regular Unity application you would use multiple camera with different clipping planes, depth layers, and clear flags. Since getReal3D's camera updater controls the viewer centered perspective and stereoscopic, there are limited things you can do with the camera. However, we've come up with a few tools to help with some of these issues.
-
-#### Depth Levels and Clipping Planes

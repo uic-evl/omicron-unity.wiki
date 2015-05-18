@@ -235,7 +235,7 @@ Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager pr
 
 ### Omicron Player Controller
 
-We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2. For getReal3D v2.x it was possible to keep getReal3D libraries on the free version. Most functionality would be disabled, but applications would still build and run. As of early 2015, getReal3D v3.0 does not allow this, as API commands like isMaster now throw errors.
+We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2.
 
 [Image of Player controller in scene with GUI]
 

@@ -68,9 +68,9 @@ The following button mappings can be customized based on how the respective syst
 
 PS3|Xbox|TrackD|getReal3D|Omicron
 |---|---|---|---|---|
-Left Analog -L +R|Same as PS3|1|Strafe|Analog 2
+Left Analog -L +R|Same as PS3|1|Yaw|Analog 2
 Left Analog -U +D|Same as PS3|2|Forward|Analog 1
-Right Analog -L +R|Same as PS3|3|Yaw|Analog 0
+Right Analog -L +R|Same as PS3|3|Strafe|Analog 0
 Right Analog -U +D|Same as PS3|4|Pitch|Analog 3
 Circle|B|1|WandButton|Button 2
 Square|X|2|ChangeWand|Button 4

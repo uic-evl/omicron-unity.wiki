@@ -11,7 +11,8 @@ The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one maste
 
 ### Tracking System and Input Devices
 CAVE2 using a Vicon infrared optical tracking system to track one or more tracked objects. Each object consists of a unique arrangement of retro-reflective markers. These markers allows the tracking system to determine the position and orientation of the object within CAVE2.
-[image of head tracker and/or Wand here]
+
+![CAVE2 Tracked Objects](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_TrackedObjects.jpg)
 
 Typically there are at least two objects that are tracked in CAVE2: The head and a wand controller. The head tracker is used to calculate the viewing perspective in CAVE2 allowing for an immersive virtual reality experience. Objects within the virtual space will be drawn at 1:1 scale and displayed based on the position of the tracked user.
 

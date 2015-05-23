@@ -246,9 +246,7 @@ The OmicronPlayerController also includes the CAVE2 screen geometry, allowing us
 
 ![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2ScreenSimulator.jpg)
 
-### Wand Script
-
-[Detailed description of wand script and how components are synced]
+Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki).
 
 ## Specific Examples
 ### Particle Systems

@@ -1,8 +1,8 @@
-> **Last revision:** 21 May 2015</p>
+> **Last revision:** 14 January 2016</p>
 
-**Unity Version:** 4.6
+**Unity Version:** 5.2.3
 
-**getReal3D Version:** 2.2.2 / 3.0.1
+**getReal3D Version:** 3.2.x
 
 ## Overview of CAVE2
 The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
@@ -30,11 +30,21 @@ Synchronization is done using getReal3D developed by Mechdyne. getReal3D consist
 getReal3D for Unity for use on CAVE2 requires the following:
 * Microsoft Windows XP or Windows 7 (preferred)
 * DirectX 9.0c or above
-* Unity Pro 4.2 or above (Currently tested up to 4.6.x) - getReal3D is a native code plugin requiring a Unity Pro license
+* Unity 4.6 (Pro) or Unity 5.x (Personal/pro) - getReal3D is a native code plugin requiring a Unity 4.x Pro license. The Free/Personal version of Unity 5.x includes native code plugin support.
 
 For development on a personal machine:
-* A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization
-* You can still develop a CAVE2 application without a Unity Pro license or Windows operating system (you will still need a copy of the getReal3D plugin)
+* In general you can develop your Unity application without having to add the getReal3D plugin until you are ready to build to CAVE2. There are two options for offline development:
+ * Acquire a getReal3D developer license from Mechdyne to directly test getReal3D on your own machine (Windows only)
+ * Use the Omicron-Unity package to simulate the CAVE2 environment (multi-platform, no 4.x pro required)
+
+
+* When preparing an application for deployment on CAVE2 (or using the getReal3D plugin in general), there are a few considerations to keep in mind (these will be explained in detail below):
+  * The getReal3D CameraUpdater script will duplicate the Main Camera so custom camera setup is required.
+  * Any Inputs will need to be remapped for use in CAVE2.
+  * CAVE2 will be running 37 instances of Unity and will be synchronized using the getReal3D plugin. However certain cases like random numbers can get out of sync if a different number is generated on each instance. RPC calls will be needed to generate the number on the master node and send the result to the other 36 instances.
+
+* A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization.
+* You can still develop a CAVE2 application without a Unity Pro license or Windows operating system (you will still need a copy of the getReal3D plugin).
 * Most getReal3D functions will work fine without a valid getReal3D environment (i.e. Windows with Unity Pro) some common examples include:
  * getReal3D.Cluster.isMaster
  * getReal3D.ClusterView.Instantiate
@@ -139,14 +149,14 @@ Like Unity's Input API, there are also corresponding GetButton for hold and GetB
 
 [getReal3D launcher image + config description]
 
-## Synchronizing Unity Components (getReal3D v3.0)
+## Synchronizing Unity Components (getReal3D v3.x)
 CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detection, and particle systems.
 
 
 getReal3D prior to v3.0 provided synchronization through two methods using the ClusterView script: Serialization and Remote Procedure Calls (RPC). Details on this has been left as Appendix B later in this document.
 
 
-Version 3.0 handles most synchronizations automatically. A few exceptions are 2D GUI windows and keyboard/mouse inputs from the master node game window. Specific synchronization issues like this can be handed using RPC calls.
+Version 3.x handles most synchronizations automatically. A few exceptions are 2D GUI windows and keyboard/mouse inputs from the master node game window. Specific synchronization issues like this can be handed using RPC calls.
 
 ### Random
 As system clocks can differ across cluster nodes, Unity's Random function can have different results per machine causing synchronization issues such as objects appear/disappearing between display nodes. One solution to this is to specify the random seed in Unity.

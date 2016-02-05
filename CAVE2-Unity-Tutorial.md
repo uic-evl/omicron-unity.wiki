@@ -24,6 +24,5 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 
 Go to https://github.com/arthurnishimoto/omicron-unity and click 'Download ZIP'.
 
-## Building a Simple Unity3D Scene
+## Preparing a New/Existing Unity Project for CAVE2 Simulator Use
 
-Create a new Unity Project (alternatively download the Omicron-Unity 

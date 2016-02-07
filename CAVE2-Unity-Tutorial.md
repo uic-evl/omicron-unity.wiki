@@ -70,7 +70,7 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 ![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CustomPackage.jpg)
 
 6. From the Unity editor, go to Assets/Import Package/Custom Package
-7. Navigate to F:/DATA/Unity Packages
+7. Navigate to `F:/DATA/Unity Packages`
 8. Select the latest getReal3D plugin 'getReal3D_Plugin_x.x.x.xxx.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
@@ -86,7 +86,7 @@ Building the executable for CAVE2 is no different than any other Desktop build.
 
 1. From the Unity editor, go to File/Build Settings
 2. Select Build
-3. Save your build in the following location F:/DATA/.....(TODO: Check path)
+3. Save your build in the following location `F:/DATA/.....(TODO: Check path)`
 
 ## Running on CAVE2
 ### getReal3D Launcher

@@ -14,9 +14,36 @@ Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. 
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/ParticleSystem.png)
 
 ### Customizing the Camera
+In general the camera perspective and field of view are completely overridden by the getReal3D plugin. Most of the other options such as clipping planes, culling mask, and clear background are duplicated by the getReal3D CameraUpdater on startup.
+
+However if you want to change these settings at runtime, you will need to add some custom scripting. For some options like the Culling Mask, you can just add additional scripts. The Near/Far clipping planes are saved in the getReal3D CameraUpdater script and will require modifications to that script. Be careful when updating getReal3D as this will likely overwrite your changes.
+
+#### Culling Mask
+The Culling Mask specifies which layers are visible to the camera. Check [Layers in the Unity Manual](http://docs.unity3d.com/Manual/Layers.html) for more details.
+
+By controlling which layers are visible to a camera at a given time, you can save on rendering cost. For example lets say you have a large exterior scene and a building with a complex interior. You could use the Culling Mask to only draw the interior of the building once the player enters the building.
+
+Since you cannot simply use Camera.Main to get the camera in CAVE2, one implementation would be to add a script to your main camera. This script will be duplicated with the Main Camera Game Object.
+
+    public class CameraLayerController : MonoBehaviour {
+	    RequireComponent Camera;
+	    void SetCameraCullingMask( int layerMask )
+	    {
+	    	GetComponent<Camera>().cullingMask = layerMask;
+	    }
+    }
+
+You would then control the culling mask using the following call from another script:
+
+    void SetExteriorCameraCullingMask( int layerMask )
+    {
+        if( currentLocationType == LocationType.Exterior )
+            GameObject.FindGameObjectWithTag("CameraController").BroadcastMessage("SetCameraCullingMask", layerMask);
+    }
+
+#### Depth Levels and Clipping Planes
 Some applications may require multiple depth layers on their cameras to deal with z-fighting or viewing a very large scene. For example a space scene where there's a space ship 10 meters from the camera and a full scale planet 100,000,000 meters in the background.
 
 For a regular Unity application you would use multiple camera with different clipping planes, depth layers, and clear flags. Since getReal3D's camera updater controls the viewer centered perspective and stereoscopic, there are limited things you can do with the camera. However, we've come up with a few tools to help with some of these issues.
 
-#### Depth Levels and Clipping Planes
 [clippy and depth stuff]

@@ -33,8 +33,17 @@ The purpose of this exercise is to get you familiar with the various components 
 If you are more interested in quickly dropping a player controller and building to CAVE2, you can skip this section and instead use the provided OmicronPlayerController prefab instead.
 
 ### Create a CAVE2 Camera Controller
-New Game Object, child main camera, add OmicronCameraController script
-Move this object, not the main camera, do not use Camera.main as there will be multiple cameras in cave2
+To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
+
+1. Create a new GameObject and make the Main Camera GameObject a child of that one. You can safely add scripts or move the parent GameObject of the Main Camera.
+2. Add the OmicronCameraController.cs script to your CameraController GameObject
+  * Technical note: When getReal3D is enabled, this script is used to automatically add the getReal3D camera controller to your main camera
+
+* You should not attached anything or directly move the Main Camera GameObject or create any child objects.
+* If you need to have something attached to the camera, 
+* Also you should not use 'Camera.main' in your scripts. I suggest you tag your parent 'CameraController' object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronCameraController.png)
 
 ### Build a simple head-tracked player controller for CAVE2
 [Thing 1]

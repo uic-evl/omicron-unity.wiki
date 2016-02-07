@@ -88,7 +88,7 @@ Building the executable for CAVE2 is no different than any other Desktop build.
 2. Select Build
 3. Save your build in the following location F:/DATA/.....(TODO: Check path)
 
-## Building on CAVE2
+## Running on CAVE2
 ### getReal3D Launcher
 ### getReal3D Configuration
 ### Adding and Running your Project

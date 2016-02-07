@@ -61,8 +61,8 @@ To setup a Unity application to display correctly in CAVE2, you will need to con
 ## Building on CAVE2
 Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
 
-All project files should be placed in the following location:
-`F:/DATA/Unity Projects/`
+All project files should be placed in the following location in the DATA drive (E:):
+`E:/Unity Projects/`
 
 You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number (i.e. 'CS 426 Spring 2016')
 
@@ -80,8 +80,8 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 ![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CustomPackage.jpg)
 
 6. From the Unity editor, go to Assets/Import Package/Custom Package
-7. Navigate to `F:/DATA/Unity Packages`
-8. Select the latest getReal3D plugin 'getReal3D_Plugin_x.x.x.xxx.unitypackage' 
+7. Navigate to `E:/Unity Packages`
+8. Select the latest getReal3D plugin. As of Feb. 2016: 'getReal3D_Plugin_3.2.3.657.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
@@ -96,10 +96,65 @@ Building the executable for CAVE2 is no different than any other Desktop build.
 
 1. From the Unity editor, go to File/Build Settings
 2. Select Build
-3. Save your build in the following location `F:/DATA/.....(TODO: Check path)`
-
+3. Save your build in the following location `E:/Unity Binaries/CAVE2 Test Applications`
+ * This is also linked to Favorites on the left toolbar of the Windows Explorer window
+ * As before, create a directory with your name or if part of a class [class number]/[Team name]
+ 
 ## Running on CAVE2
+### Switching the CAVE2 Cluster to Windows
+
+CAVE2 is typically running in Linux. Before you can run your Unity application, you will have to reboot the cluser into Windows. This is done by the iPad interface on the left of the CAVE2 entrance.
+
+![CAVE2 Sabi Interface Home](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_Sabi_Home.jpg)
+ 
+![CAVE2 Sabi Interface Windows](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_Sabi_WindowsBoot.jpg)
+ 
+1. If not already on the Home page, click Home
+2. Click on Linux_Windows at the bottom of the Home page
+3. Click on Windows under Setup at the top of the page
+ * If you are the last one to use CAVE2 in Windows, switch it back to Linux before you leave!
+4. The cluster will take about 2-3 minutes to boot into Windows
+ * Once loaded the CAVE2 to screens should look like the image below
+ * A grey background with CAVE2/EVL logo, no CAVE2 image
+
+![CAVE2 Windows](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_Windows.jpg)
+ 
 ### getReal3D Launcher
-### getReal3D Configuration
-### Adding and Running your Project
-[Stuff where stuff goes in]
+
+![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_MasterDesktop.jpg)
+
+After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2). Note that there is a version 2.2 and version 3.x of getReal3D. Make sure you're using 3.x version.
+
+Also make sure trackD is running (3). If you find head tracking isn't working, it may not be running. In this case open the desktop shortcut for trackD (4)
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+
+There are three tabs in the getReal3D launcher: Configration, Status, and Cluster Games List.
+
+#### Status
+Once CAVE2 is booted into Windows, the status window should show green checkboxes for all 37 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-Status.jpg)
+
+After all nodes are green you will be able to modify the Cluster Games List.
+
+#### Configration
+Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
+* Typically the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
+
+Make sure the controller you want is selected before moving on to the Cluster Games List.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-Config.jpg)
+
+#### Cluster Games List
+This windows lists all the currently loaded games on the CAVE2 cluster. A green thumbs up denotes that the game is up to date and synchronized on the cluster. Red thumbs down shows that the version of the plugin on that game is either out of date or not current across the cluster.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+
+To add you game to the list:
+
+1. Click on the blue plus at the bottom of the launcher and select your game in the explorer window.
+  * Depending on the size of your application this will take a several seconds to a few minutes to load and copy the game across the cluster.
+
+2. Once the game is loaded, you game should be listed with a green thumbs up and the Launch button in the lower left should be active
+3. Click launch to start you game in CAVE2!

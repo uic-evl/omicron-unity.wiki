@@ -113,6 +113,7 @@ CAVE2 is typically running in Linux. Before you can run your Unity application, 
 2. Click on Linux_Windows at the bottom of the Home page
 3. Click on Windows under Setup at the top of the page
  * If you are the last one to use CAVE2 in Windows, switch it back to Linux before you leave!
+ * Also turn off the screens when you leave (Home/Admin/Displays OFF)
 4. The cluster will take about 2-3 minutes to boot into Windows
  * Once loaded the CAVE2 to screens should look like the image below
  * A grey background with CAVE2/EVL logo, no CAVE2 image

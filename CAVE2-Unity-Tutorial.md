@@ -9,6 +9,16 @@ This tutorial will provide step-by-step instructions for building a simple Unity
 
 In general, you do not need Omicron-Unity to deploy to CAVE2. The core of this uses the getReal3D plugin by Mechdyne described in the [Guide for running Unity in CAVE2](https://github.com/arthurnishimoto/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2). The Omicron-Unity is designed to streamline development workflow by proving a series of tools to simulate the CAVE2 environment using stock Unity3D (no pro license or Windows platform requirements)
 
+Using either the getReal3D plugin directly or Omicron-Unity, the main things to consider when porting an existing Unity application to CAVE2 are:
+* Modifications to the Main Camera setup needed to create the stereoscopic 3D, 320-degree view for CAVE2.
+* Replacing Unity Inputs commands with the CAVE2 version. For example:
+ * Change Input.GetAxis(“Vertical”) to CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD)
+ * Change Input.GetButton(“Jump”) to CAVE2Manager.GetButtonDown(wandID, CAVE2Manager.Button.Button3)
+* In more complex situations, you may need to use RPC calls to calculate a result on the master node and send that result to the display nodes instead of the display nodes calculating their own result and potentially behaving differently across displays.
+  * These will be described in detail later.
+
+Getting your application to display in CAVE2 is relatively easy. Adding basic navigation controls require some code modifications or use of the provided prefabs. The more complex interactions in your project, the more potential synchronization issues that may occur.
+
 By the end of this tutorial you should be able to:
 * Configure a Unity project for use with the CAVE2 Simulator
 * Build a CAVE2 supported camera setup

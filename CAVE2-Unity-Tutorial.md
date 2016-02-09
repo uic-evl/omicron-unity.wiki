@@ -22,10 +22,10 @@ As of January 2016, Unity 5.2.3 is the latest version of Unity supported by getR
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 
 ## Configure a Unity project for use with the CAVE2 Simulator (WIP: 2016-2-6)
-1 [Create new project/open existing one - if downloaded release binary, skip to 3]
-2 [Add the module-omicron submodule - either via git or direct download of module-omicron repo]
-3 [Remove some of the conflicting default Unity mappings (i.e. arrow keys and left shift)]
-4 [Add the CAVE2-Manager prefab to scene]
+1. [Create new project/open existing one - if downloaded release binary, skip to 3]
+2. [Add the module-omicron submodule - either via git or direct download of module-omicron repo]
+3. [Remove some of the conflicting default Unity mappings (i.e. arrow keys and left shift)]
+4. [Add the CAVE2-Manager prefab to scene]
 
 ## Create a CAVE2 Player Controller
 The purpose of this exercise is to get you familiar with the various components of the CAVE2-Unity interface: How the camera works, how to map CAVE2 input controls, and how to map tracked objects to virtual objects.
@@ -35,14 +35,15 @@ If you are more interested in quickly dropping a player controller and building 
 ### Create a CAVE2 Camera Controller
 To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
 
-1. Create a new GameObject and make the Main Camera GameObject a child of that one. You can safely add scripts or move the parent GameObject of the Main Camera.
+1. Create a new GameObject and make the Main Camera GameObject a child of that one. We'll refer to this parent object as the CameraController.
 2. Add the OmicronCameraController.cs script to your CameraController GameObject
   * Technical note: When getReal3D is enabled, this script is used to automatically add the getReal3D cameraUpdater  script to your main camera
 
-* You should not attached anything or directly move the Main Camera GameObject or create any child objects.
-* If you need to have something attached to the camera, 
-* Also you should not use 'Camera.main' in your scripts. I suggest you tag your parent 'CameraController' object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
-* Technical note: Which displaying on CAVE2, the getReal3D cameraUpdater script will duplicate the main camera several times and use a custom viewport. There are limited customization you can do the camera, but that will require some special setup which is described in the [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples).
+* You should not attached anything or directly move the Main Camera GameObject.
+* If you need to have something attached to the camera, add it as a child of the camera controller.
+* Also you should not use 'Camera.main' in your scripts. I suggest you tag the CameraController object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
+  * Note: By default the Main Camera is tagged "MainCamera", you will want to untag it.
+* Technical note: Which displaying on CAVE2, the getReal3D cameraUpdater script will duplicate the main camera several times and use a custom viewport. Moving an individual camera manually will result in the stereoscopic view and/or seamless windows across CAVE2 to break. There are limited customization you can do the camera, but that will require some special setup which is described in the [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples).
 
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronCameraController.jpg)
 
@@ -56,7 +57,7 @@ To setup a Unity application to display correctly in CAVE2, you will need to con
 [Thing 3]
 
 ## Omicron Player Controller
-[Overview of controller more advanced features
+[Overview of controller more advanced features]
 
 ## Building on CAVE2
 Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
@@ -158,4 +159,4 @@ To add you game to the list:
   * Depending on the size of your application this will take a several seconds to a few minutes to load and copy the game across the cluster.
 
 2. Once the game is loaded, you game should be listed with a green thumbs up and the Launch button in the lower left should be active
-3. Click launch to start you game in CAVE2!
+3. Click launch to start your game in CAVE2!

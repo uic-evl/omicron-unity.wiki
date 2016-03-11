@@ -12,8 +12,43 @@ In general, you do not need Omicron-Unity to deploy to CAVE2. The core of this u
 Using either the getReal3D plugin directly or Omicron-Unity, the main things to consider when porting an existing Unity application to CAVE2 are:
 * Modifications to the Main Camera setup needed to create the stereoscopic 3D, 320-degree view for CAVE2.
 * Replacing Unity Inputs commands with the CAVE2 version. For example:
- * Change Input.GetAxis(“Vertical”) to CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD)
- * Change Input.GetButton(“Jump”) to CAVE2Manager.GetButtonDown(wandID, CAVE2Manager.Button.Button3)
+
+A simple Unity movement code snippet:
+```
+void Update() {
+  float forward = Input.GetAxis("Vertical") * 5;
+  float strafe = Input.GetAxis("Horizontal") * 5;
+
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
+
+  if( Input.GetButtonDown("Fire1") )
+  {
+    // Fire
+  }
+}
+```
+
+The CAVE2-Omicron Equivalent:
+```
+int wandID = 1; // Wand 1
+
+void Update() {
+  float forward = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
+
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
+
+  if( CAVE2Manager.GetButtonDown(wandID, CAVE2Manager.Button.Button3) )
+  {
+    // Fire
+  }
+}
+```
+
+A full list of input mappings is available under [Basic Interaction](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#default-getreal3d-controller-configuration-for-cave2) in the Guide for Running Unity in CAVE2.
+
 * In more complex situations, you may need to use RPC calls to calculate a result on the master node and send that result to the display nodes instead of the display nodes calculating their own result and potentially behaving differently across displays.
   * These will be described in detail later.
 

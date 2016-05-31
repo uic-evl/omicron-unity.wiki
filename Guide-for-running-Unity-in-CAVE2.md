@@ -1,11 +1,14 @@
-> **Last revision:** 14 January 2016</p>
+> **Last revision:** 31 May 2016 (WIP)</p>
 
 **Unity Version:** 5.2.3
 
 **getReal3D Version:** 3.2.x
 
+## Introduction
+The purpose of this guide is to provide an overview of using the Unity3D game engine on the CAVE2(TM) Hybrid-Reality Environment. This guide goes more in depth on the details of working with Mechdyne Corporation's getReal3D plugin to create Unity games on cluster-based virtual reality systems. A higher level guide to CAVE2 Unity development is available on the [CAVE2 Unity Tutorial page](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tutorial) page. The purpose of that guide is to use the provided CAVE2 simulator to streamline development from a personal machine to the CAVE2 cluster.
+
 ## Overview of CAVE2
-The CAVE2(TM) Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
+The CAVE2 Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
 ![CAVE2 Coordinate System also showing tracking cameras and speakers](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png)
 
@@ -41,23 +44,11 @@ For development on a personal machine:
 * When preparing an application for deployment on CAVE2 (or using the getReal3D plugin in general), there are a few considerations to keep in mind (these will be explained in detail below):
   * The getReal3D CameraUpdater script will duplicate the Main Camera so custom camera setup is required.
   * Any Inputs will need to be remapped for use in CAVE2.
-  * CAVE2 will be running 37 instances of Unity and will be synchronized using the getReal3D plugin. However certain cases like random numbers can get out of sync if a different number is generated on each instance. RPC calls will be needed to generate the number on the master node and send the result to the other 36 instances.
+  * CAVE2 will be running 37 instances of Unity and will be synchronized using the getReal3D plugin. However in certain cases inputs other than the wand (keyboard, mobile, etc.) can cause different behaviors across the cluster. RPC calls will be needed to generate the number on the master node and send the result to the other 36 instances.
 
 * A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization.
 * You can still develop a CAVE2 application without a Unity Pro license or Windows operating system (you will still need a copy of the getReal3D plugin).
-* Most getReal3D functions will work fine without a valid getReal3D environment (i.e. Windows with Unity Pro) some common examples include:
- * getReal3D.Cluster.isMaster
- * getReal3D.ClusterView.Instantiate
- * getReal3D.ClusterView.Destroy
-
-* However any scripts using a ClusterView component for RPC calls will not work. Here is a workaround:
-```
-if( Application.HasProLicense() && Application.platform == RuntimePlatform.WindowsPlayer )
-	clusterView.RPC("InitializeJoints", jointCount);
-else
-	InitializeJoints(jointCount);
-```
-Simply checking if 'clusterView != null' is not enough if using the free version of Unity.
+* Most getReal3D functions will work fine without a valid getReal3D environment (i.e. Windows with Unity Pro) such as getReal3D.Cluster.isMaster.
 
 ## Camera Setup in CAVE2
 To setup a Unity application to display correctly in CAVE2, you will need to import a getReal3D plugin.
@@ -83,18 +74,18 @@ Left Analog -L +R|Same as PS3|1|Yaw|Analog 2
 Left Analog -U +D|Same as PS3|2|Forward|Analog 1
 Right Analog -L +R|Same as PS3|3|Strafe|Analog 0
 Right Analog -U +D|Same as PS3|4|Pitch|Analog 3
-Circle|B|1|WandButton|Button 2
-Square|X|2|ChangeWand|Button 4
-Cross|A|3|Reset|Button 3
-Triangle|Y|4|Jump|Button 1
-R1|RB|5|WandLook|Button 8
-L1|LB|6|NavSpeed|Button 5
-L3|L3|9|L3*|Button 6
-R3|R3|10|R3*|Button 9
-Select|Back|11|Back*|Special Button 1
-Start|Start|12|Start*|Special Button 2
-L2|LT|-|-|Analog 4 / Button 7
-R2|RT|-|-|Analog 5
+Square|X|1|WandButton|Button4
+Cross|A|2|ChangeWand|Button3
+Circle|B|3|Reset|Button2
+Triangle|Y|4|Jump|Button1
+L1|LB|5|WandLook|Button5
+R1|RB|6|NavSpeed|Button8
+L2|LT|7|WandDrive|Button7
+R2|RT|8|-|-
+L3|L3|9|-|Button6
+R3|R3|10|-|Button9
+Select|Back|11|-|SpecialButton1
+Start|Start|12|-|SpecialButton2
 DPad Up|DPad Up|-|-|ButtonUp
 DPad Down|DPad Down|-|-|ButtonDown
 DPad Left|DPad Left|-|-|ButtonLeft

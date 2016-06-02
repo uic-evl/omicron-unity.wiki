@@ -1,6 +1,6 @@
-> **Last revision:** 31 May 2016 (WIP)</p>
+> **Last revision:** 1 June 2016 (WIP)</p>
 
-**Unity Version:** 5.2.3
+**Latest Supported Unity Version:** 5.2.3
 
 **getReal3D Version:** 3.2.x
 
@@ -81,17 +81,30 @@ Triangle|Y|4|Jump|Button1
 L1|LB|5|WandLook|Button5
 R1|RB|6|NavSpeed|Button8
 L2|LT|7|WandDrive|Button7
-R2|RT|8|-|-
-L3|L3|9|-|Button6
-R3|R3|10|-|Button9
-Select|Back|11|-|SpecialButton1
-Start|Start|12|-|SpecialButton2
-DPad Up|DPad Up|-|-|ButtonUp
-DPad Down|DPad Down|-|-|ButtonDown
-DPad Left|DPad Left|-|-|ButtonLeft
-DPad Right|DPad Right|-|-|ButtonRight
+R2|RT|8*|-|-
+L3|L3|9*|-|Button6
+R3|R3|10*|-|Button9
+Select|Back|11*|-|SpecialButton1
+Start|Start|12*|-|SpecialButton2
+DPad Up|DPad Up|Analog 6*|-|ButtonUp
+DPad Down|DPad Down|Analog 6*|-|ButtonDown
+DPad Left|DPad Left|Analog 5*|-|ButtonLeft
+DPad Right|DPad Right|Analog 5*|-|ButtonRight
 
 * * Additional inputs added to the CAVE2 config that are not part of the default getReal3D configuration.
+
+These can be added using the Input Editor under the getReal3D toolbar. CAVE2 uses the following mappings:
+
+Buttons
+* Name: RT - trackd Button: 8
+* Name: L3 - trackd Button: 9
+* Name: R3 - trackd Button: 10
+* Name: Back - trackd Button: 11
+* Name: Start - trackd Button: 11
+
+Axis
+* Name: DPadLR - trackd Valuator: 5 - Deadzone: 0.1
+* Name: DPadUD - trackd Valuator: 6 - Deadzone: 0.1
 
 ### getReal3D Character Controller Prefab
 

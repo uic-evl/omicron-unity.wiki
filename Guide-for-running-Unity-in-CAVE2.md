@@ -1,14 +1,54 @@
-> **Last revision:** 1 June 2016 (WIP)</p>
+> **Last revision:** 12 September 2016 (WIP)</p>
 
-**Latest Supported Unity Version:** 5.2.3
+**Latest Supported Unity Version:** 5.3.6
 
-**getReal3D Version:** 3.2.x
+**getReal3D Version:** 3.3
 
 ## Introduction
-The purpose of this guide is to provide an overview of using the Unity3D game engine on the CAVE2(TM) Hybrid-Reality Environment. This guide goes more in depth on the details of working with Mechdyne Corporation's getReal3D plugin to create Unity games on cluster-based virtual reality systems. A higher level guide to CAVE2 Unity development is available on the [CAVE2 Unity Tutorial page](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tutorial) page. The purpose of that guide is to use the provided CAVE2 simulator to streamline development from a personal machine to the CAVE2 cluster.
+The purpose of this guide is to provide an overview of using the Unity3D game engine on the CAVE2(TM) Hybrid-Reality Environment. This guide will provide step-by-step instructions for building a simple Unity3D environment on a desktop/laptop development machine for deployment on a CAVE2(TM) system using the Omicron-Unity package.
+
+In general, you do not need Omicron-Unity to deploy to CAVE2. The core of this uses the getReal3D plugin by Mechdyne described in the [getReal3D Overview for CAVE2](https://github.com/arthurnishimoto/omicron-unity/wiki/getReal3D-overview-for-CAVE2). The Omicron-Unity is designed to streamline development workflow by proving a series of tools to simulate the CAVE2 environment using stock Unity3D (no pro license or platform dependences)
+
+Using either the getReal3D plugin directly or Omicron-Unity, the main things to consider when porting an existing Unity application to CAVE2 are:
+* Modifications to the Main Camera setup needed to create the stereoscopic 3D, 320-degree view for CAVE2.
+* Replacing Unity Inputs commands with the CAVE2 version. For example:
+
+A simple Unity movement code snippet:
+```
+void Update() {
+  float forward = Input.GetAxis("Vertical") * 5;
+  float strafe = Input.GetAxis("Horizontal") * 5;
+
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
+
+  if( Input.GetButtonDown("Fire1") )
+  {
+    // Fire
+  }
+}
+```
+
+The CAVE2-Omicron Equivalent:
+```
+int wandID = 1; // Wand 1
+
+void Update() {
+  float forward = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
+
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
+
+  if( CAVE2Manager.GetButtonDown(wandID, CAVE2Manager.Button.Button3) )
+  {
+    // Fire
+  }
+}
+```
 
 ## Overview of CAVE2
-The CAVE2 Hybrid-Reality Environment consists of 36 display nodes, one master node, and a tracking computer. Each display node is connected to two screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
+The CAVE2 Hybrid-Reality Environment consists of 18 display nodes, one master node, and a tracking computer. Each display node is connected to four screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
 ![CAVE2 Coordinate System also showing tracking cameras and speakers](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png)
 
@@ -17,223 +57,184 @@ CAVE2 using a Vicon infrared optical tracking system to track one or more tracke
 
 ![CAVE2 Tracked Objects](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_TrackedObjects.jpg)
 
-Typically there are at least two objects that are tracked in CAVE2: The head and a wand controller. The head tracker is used to calculate the viewing perspective in CAVE2 allowing for an immersive virtual reality experience. Objects within the virtual space will be drawn at 1:1 scale and displayed based on the position of the tracked user.
+Typically there are at least two objects that are tracked in CAVE2: The head and a wand controller. The head tracker is used to calculate the viewing perspective in CAVE2 allowing for an immersive virtual reality experience. Objects within the virtual space will be drawn at 1:1 scale (1 unit in Unity = 1 meter) and displayed based on the position of the tracked user.
 
 The wand consists of a similar tracked pattern to allow the game to know the position and orientation of the user's hand. The wand can also has a series of buttons and analog controls for user input. Currently CAVE2 uses Xbox 360, PS3 Six-axis, or the PS3 Navigation controllers. CAVE2 uses the [Omicron Input Abstraction Library](https://github.com/uic-evl/omicron) to combine mocap and controller data into a single 'wand' event. Additional details on Omicron's [XInputService](https://github.com/uic-evl/omicron/wiki/XInputService) which manages the button mappings.
 
 ![CAVE2 PS3 Navigation Controller Button Mappings](https://camo.githubusercontent.com/1b5abe179ac0396b3bf49f67540a6da96f72a1e4/68747470733a2f2f7261772e6769746875622e636f6d2f77696b692f7569632d65766c2f6f6d6567616c69622f4576656e745265666572656e63652f436170747572652e504e47)
 
-### getReal3D for Unity
-Synchronization is done using getReal3D developed by Mechdyne. getReal3D consists of the following components:
-* getReal3D for Unity Plugin - Imported into your Unity project. This will be the focus of this guide.
-* getReal3D for Unity Launcher - Configures Unity to run and display across the CAVE2 computing cluster.
-* getReal3D for Unity Daemon - Service controlling getReal3D for Unity applications
-* getReal3D for Unity Configuration Editor - User interface for editing configuration files
+A full list of input mappings is available under [Basic Interaction](https://github.com/uic-evl/omicron-unity/wiki/getReal3D-overview-for-CAVE2#default-getreal3d-controller-configuration-for-cave2) in the getReal3D overview for CAVE2.
 
-getReal3D for Unity for use on CAVE2 requires the following:
-* Microsoft Windows XP or Windows 7 (preferred)
-* DirectX 9.0c or above
-* Unity 4.6 (Pro) or Unity 5.x (Personal/pro) - getReal3D is a native code plugin requiring a Unity 4.x Pro license. The Free/Personal version of Unity 5.x includes native code plugin support.
+* In more complex situations, you may need to use RPC calls to calculate a result on the master node and send that result to the display nodes instead of the display nodes calculating their own result and potentially behaving differently across displays.
+  * These will be described in detail later.
 
-For development on a personal machine:
-* In general you can develop your Unity application without having to add the getReal3D plugin until you are ready to build to CAVE2. There are two options for offline development:
- * Acquire a getReal3D developer license from Mechdyne to directly test getReal3D on your own machine (Windows only)
- * Use the Omicron-Unity package to simulate the CAVE2 environment (multi-platform, no 4.x pro required)
+# CAVE2 Unity Tutorial
+  
+Getting your application to display in CAVE2 is relatively easy. Adding basic navigation controls require some code modifications or use of the provided prefabs. The more complex interactions in your project, the more potential synchronization issues that may occur.
 
+By the end of this tutorial you should be able to:
+* Configure a Unity project for use with the CAVE2 Simulator
+* Build a CAVE2 supported camera setup
+* Build a simple head-tracked player controller for CAVE2
+* Add basic movement to the player controller using the CAVE2 simulator
+* Build a basic wand controller to have a virtual object appear where the wand is
+* Build and run your project in CAVE2
 
-* When preparing an application for deployment on CAVE2 (or using the getReal3D plugin in general), there are a few considerations to keep in mind (these will be explained in detail below):
-  * The getReal3D CameraUpdater script will duplicate the Main Camera so custom camera setup is required.
-  * Any Inputs will need to be remapped for use in CAVE2.
-  * CAVE2 will be running 37 instances of Unity and will be synchronized using the getReal3D plugin. However in certain cases inputs other than the wand (keyboard, mobile, etc.) can cause different behaviors across the cluster. RPC calls will be needed to generate the number on the master node and send the result to the other 36 instances.
+As of September 12, 2016, Unity 5.3.6 is the latest version of Unity supported by getReal3D (v3.3) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
-* A getReal3D developer license is required it you want to use the getReal3D launcher to test cluster synchronization.
-* You can still develop a CAVE2 application without a Unity Pro license or Windows operating system (you will still need a copy of the getReal3D plugin).
-* Most getReal3D functions will work fine without a valid getReal3D environment (i.e. Windows with Unity Pro) such as getReal3D.Cluster.isMaster.
+It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 5.3.6. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity.
 
-## Camera Setup in CAVE2
-To setup a Unity application to display correctly in CAVE2, you will need to import a getReal3D plugin.
-* Open your Unity project and go to Assets/Import Package/Custom Packages and select the getReal3D .unitypackage and import.
-* You should now have a getReal3D folder in your assets
-* Add the getRealCameraUpdater.cs script to your main camera
- * You should not attached anything or directly move the Main Camera GameObject or create any child objects.
- * If you need to have something attached to the camera, create a new GameObject and make the Main Camera GameObject a child of that one. You can safely add scripts or move the parent GameObject of the Main Camera.
- * Also you should not use 'Camera.main' in your scripts. I suggest you tag your parent 'CameraController' object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
+The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 
-![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CameraController.png)
+## Configure a Unity project for use with the CAVE2 Simulator (WIP: 2016-2-6)
+1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
+2. Download a release binary or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
+  * Place the module-omicron folder into Assets
+3. Remove some of the default Unity input key bindings (Edit/Project Settings/Input)
+  * Under Axes/Horizontal and Axis/Vertical:
+  * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
+  * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
+4. Delete the main camera from the scene
+5. Add the CAVE2-Manager prefab (module-omicron/Prefabs/CAVE2-Manager.prefab) to the scene
+6. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/Prefabs/OmicronPlayerController.prefab)
 
-At this point you should have a viewable application in CAVE2. You won't be able to interact or move in the environment, but you should be able to view your scene across all 72 displays.
+## Create a CAVE2 Player Controller
+The purpose of this exercise is to get you familiar with the various components of the CAVE2-Unity interface: How the camera works, how to map CAVE2 input controls, and how to map tracked objects to virtual objects.
 
-## Basic Interaction
-### Default getReal3D Controller Configuration for CAVE2
+If you are more interested in quickly dropping a player controller and building to CAVE2, you can skip this section and instead use the provided OmicronPlayerController prefab instead.
 
-The following button mappings can be customized based on how the respective systems are configured, but these are the defaults for getReal3D and CAVE2 in general. Xbox mappings are based on default Windows XInput configurations. PS3 is based on XInput 360 mapping via BetterDS3.
+### Create a CAVE2 Camera Controller
+To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
 
-PS3|Xbox|TrackD|getReal3D|Omicron
-|---|---|---|---|---|
-Left Analog -L +R|Same as PS3|1|Yaw|Analog 2
-Left Analog -U +D|Same as PS3|2|Forward|Analog 1
-Right Analog -L +R|Same as PS3|3|Strafe|Analog 0
-Right Analog -U +D|Same as PS3|4|Pitch|Analog 3
-Square|X|1|WandButton|Button4
-Cross|A|2|ChangeWand|Button3
-Circle|B|3|Reset|Button2
-Triangle|Y|4|Jump|Button1
-L1|LB|5|WandLook|Button5
-R1|RB|6|NavSpeed|Button8
-L2|LT|7|WandDrive|Button7
-R2|RT|8*|-|-
-L3|L3|9*|-|Button6
-R3|R3|10*|-|Button9
-Select|Back|11*|-|SpecialButton1
-Start|Start|12*|-|SpecialButton2
-DPad Up|DPad Up|Analog 6*|-|ButtonUp
-DPad Down|DPad Down|Analog 6*|-|ButtonDown
-DPad Left|DPad Left|Analog 5*|-|ButtonLeft
-DPad Right|DPad Right|Analog 5*|-|ButtonRight
+1. Add the Tutorial Sample Environment prefab (module-omicron/Prefabs/Tutorial Sample Environment.prefab) to the scene and set the position to 0, 0, 0
+2. Create a new empty GameObject (GameObject/3D Object), set the transform position to 0, 0, 0 and rename it CameraController.
+3. Drag the Main Camera object to make it a child of the CameraController. Set the position of the camera to 0, 0, 0.
+4. Add the OmicronCameraController.cs script (module-omicron/Scripts/Util) to your CameraController GameObject
+  * Technical note: When getReal3D is enabled, this script is used to automatically add the getReal3D cameraUpdater  script to your main camera
+  
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronCameraController.jpg)
 
-* * Additional inputs added to the CAVE2 config that are not part of the default getReal3D configuration.
+5. Keep in mind that the CameraController position now represents the CAVE2 tracking origin (Center of the floor in CAVE2). So when inside CAVE2, the local position of the camera will be an offset of the CameraController's position.
+46. Try running the scene. Notice that the Camera child object jumps to 0, 1.5, 0. This is the simulated head tracking position of the user in the center of CAVE2 with a height of 1.5 meters. This can be changed on the CAVE2Manager script on the CAVE2-Manager object under Head Emulated Position.
+  * For positioning your player controller in the editor, you may want to set the Camera's position to 0, 1.5, 0 in the Inspector while the game is not running. It will be overridden when the game starts, but you'll have a better sense of the general perspective when the game starts.
 
-These can be added using the Input Editor under the getReal3D toolbar. CAVE2 uses the following mappings:
-
-Buttons
-* Name: RT - trackd Button: 8
-* Name: L3 - trackd Button: 9
-* Name: R3 - trackd Button: 10
-* Name: Back - trackd Button: 11
-* Name: Start - trackd Button: 11
-
-Axis
-* Name: DPadLR - trackd Valuator: 5 - Deadzone: 0.1
-* Name: DPadUD - trackd Valuator: 6 - Deadzone: 0.1
-
-### getReal3D Character Controller Prefab
-
-To quickly fly around your scene in CAVE2, you can use getReal3D's provided character controller prefab (Assets/getReal3D/Prefabs/getRealPlayerController.prefab).
-
-![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getRealPlayerController.jpg)
-
-getRealPlayerController in the Unity editor showing the head (yellow) and wand (red)
-
-There are a number of scripts to handle getReal3D's standard navigation:
-* getRealWalkthruController - Joystick FPS style navigation with collision detection and gravity
-* getRealAimAndGoController - Free fly version of the getRealWalkthruController
-* getRealWandDriveController - Uses the controller mocap to drive (Standard CAVE2 Wand navigation)
-* getRealWandLook
-* getRealJoyLook
-
-More details on these can be found in Mechdyne's getReal3D Developer Guide
-
-### Converting a Unity Standard Character Controller
-If you already have an existing player controller you want to convert for use in getReal3D, there are two basic steps - mapping the controls and managing the camera look.
-
-For this example, we're going to look at the Unity Character Controller Standard Asset.
-
-**getReal3D has its own copy of CharacterMotor.js, so if you made modifications to that file create a backup**
-
-#### Remapping Inputs
-In order to use the controller in getReal3D/CAVE2 you'll need to replace Unity's Input functions with getReal3D versions. The functions are the same so you just need to replace Input with getReal3D.Input. Here are some suggestions - see the getReal configuration or the above table to make adjustments depending on what interaction you're looking for.
-
-In FPSInputController.js:
-* Change Input.GetAxis(“Horizontal”) to getReal3D.Input.GetAxis(“Strafe”)
-* Change Input.GetAxis(“Vertical”) to  getReal3D.Input.GetAxis(“Forward”)
-* Change Input.GetButton(“Jump”) to  getReal3D.Input.GetButton(“Jump”)
-
-In MouseLook.js (Assets/Standard Assets/Character Controllers/Sources/Scripts)
-* Change Input.GetAxis(“Mouse X”) to  getReal3D.Input.GetAxis(“Yaw”)
-* Change Input.GetAxis(“Mouse Y”) to  getReal3D.Input.GetAxis(“Pitch”)
-
-Button Mappings:
-* Change Input.GetKeyDown(“q”) to  getReal3D.Input.GetButtonDown(“ChangeWand”)
-* Change Input.GetKeyDown(“e”) to  getReal3D.Input.GetButtonDown(“Reset”)
-* Input.GetMouseButtonDown(0) to getReal3D.Input.GetButtonDown(“WandButton”)
-
-Like Unity's Input API, there are also corresponding GetButton for hold and GetButtonUp for release events.
-
-## Running on CAVE2 for the first time
-
-[getReal3D launcher image + config description]
-
-## Synchronizing Unity Components (getReal3D v3.x)
-CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detection, and particle systems.
+* You should not attached anything or directly move the Main Camera GameObject.
+* If you need to have something attached to the camera, add it as a child of the camera controller.
+* Also you should not use 'Camera.main' in your scripts. I suggest you tag the CameraController object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
+  * Note: By default the Main Camera is tagged "MainCamera", you will want to untag it.
+* Technical note: Which displaying on CAVE2, the getReal3D cameraUpdater script will duplicate the main camera several times and use a custom viewport. Moving an individual camera manually will result in the stereoscopic view and/or seamless windows across CAVE2 to break. There are limited customization you can do the camera, but that will require some special setup which is described in the [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples).
 
 
-getReal3D prior to v3.0 provided synchronization through two methods using the ClusterView script: Serialization and Remote Procedure Calls (RPC). Details on this has been left as Appendix B later in this document.
+### Build a simple head-tracked player controller for CAVE2
+Next we will setup a green marker to represent the head position of the player. Note that this is separate from the camera position as there is no one single camera when Unity is running in CAVE2.
 
+1. Create a new empty GameObject. Rename it PlayerController. Set the transform position to 0, 0, 0
+2. Set the CameraController as a child of PlayerController
+  *Alternatively we could make the CameraController as the PlayerController, but this separation allows for quick jumping of the camera for say cinematics where player control is not needed.
+3. Create a new 3D Sphere. Rename it 'Head'. Set the scale to 0.2, 0.2, 0.2 and make it a child of PlayerController
+4. Set the local position of the Head to 0, 0.9, 0
+5. Change the Material of the Head (Head/MeshRenderer/Materials/Element 0) from Default-Material to Default-Green
+6. Add the OmicronMocapUpdater.cs script (module-omicron/Scripts/Updaters) to the Head
+7. Set the Preset Mocap Object on the script to 'Head 1'.
+8. Run the Unity scene
+  * Note that the head jumps to the camera position at 0, 1.5, 0 and the OmicronMocapUpdater mocapID is automatically set to match the Head 1 Mocap ID in the CAVE2 Manager script (default: 0)
 
-Version 3.x handles most synchronizations automatically. A few exceptions are 2D GUI windows and keyboard/mouse inputs from the master node game window. Specific synchronization issues like this can be handed using RPC calls.
+### Add basic movement to the player controller using the CAVE2 simulator
+[Thing 2]
 
-### Random
-As system clocks can differ across cluster nodes, Unity's Random function can have different results per machine causing synchronization issues such as objects appear/disappearing between display nodes. One solution to this is to specify the random seed in Unity.
+### Build a basic wand controller to have a virtual object appear where the wand is
+[Thing 3]
 
-```
-void Start()
-{
-   Random.seed = 13;
-}
-```
+## Omicron Player Controller
+[Overview of controller more advanced features]
 
-It may also be useful to make sure the script which sets the Random seed is called before a script that uses it. This can be done using the [Script Execution Order Settings](http://docs.unity3d.com/Manual/class-ScriptExecution.html) under Edit > Project Settings > Script Execution Order.
+## Building on CAVE2
+Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
 
-### RPC Calls
-Classes using RPC calls must inherit the getReal3D.MonoBehaviourWithRpc class. Unlike v2.0, RPC function names must be unique across your entire application.
+All project files should be placed in the following location in the DATA drive (E:):
+`E:/Unity Projects/`
 
-```
-public class ToggleUsingKeyboard : getReal3D.MonoBehaviourWithRpc
-{
-  public GameObject target;
-  public KeyCode keyCode;
-  void Update()
-  {
-    if(target != null && getReal3D.Cluster.isMaster &&                 
-       UnityEngine.Input.GetKeyDown(keyCode)) {
-      getReal3D.RpcManager.call("toggleActive"); // RPC call with no parameters
+You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number (i.e. 'CS 426 Spring 2016')
 
-      getReal3D.RpcManager.call("setParam", true, Vector3.up); // RPC call with two parameters
-    }
-  }
-  [getReal3D.RPC]
-  void toggleActive()
-  {
-    target.SetActive(!target.activeSelf);
-  }
+### Adding the getReal3D Plugin
+The getReal3D plugin has to be enabled before creating build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
 
-  [getReal3D.RPC]
-  void setParam(bool b, Vector3 v)
-  {
-    ....
-  }
-}
-```
+![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DEFINE_getReal3D.jpg)
 
-RPC allow the following types to be passed as parameters:
-* Primitive types: **enum**, bool, byte, char, short, int, uint, float, string
-* Unity types: Vector2, Vector3, Quaternion, Color, Color32
-* Enum is a new type supported in v3.0
+1. From the Unity editor, go to File/Build Settings
+2. Select Player Settings
+3. In the Inspector, scroll down to Configuration/Scripting Define Symbols and add USING_GETREAL3D
+4. Press enter to save changes (if you click out before that, the text box will clear)
+5. You should now see some Errors related to 'getReal3D' not being found.
 
-### Testing Offline
-This section has a few useful tips for testing either on development system, or just testing the application on the CAVE2 head node.
+![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CustomPackage.jpg)
 
-#### getReal3D Editor Config
-The editor_config.xml (Assets/getReal3D/Resources) contains the getReal configuration used when running you Unity application from the editor. At least while testing on just the head node using the tracking system (with the head tracker typically on a tripod in CAVE2), the default editor config has a number of offsets that moves the camera perspective away from the head position.
+6. From the Unity editor, go to Assets/Import Package/Custom Package
+7. Navigate to `E:/Unity Packages`
+8. Select the latest getReal3D plugin. As of Feb. 2016: 'getReal3D_Plugin_3.2.3.657.unitypackage' 
 
-This can be found on ~line 28 under Devices:
-```
-<devices>
-    <tracker key="4126">
-      <head index="0" y="5.5"/>
-      <left_eye  x="-1.375"/>
-      <right_eye x=" 1.375"/>
-      <wand index="1" y="3.5" z="1"/>
-    </tracker>
-    <controller key="4127"/>
-</devices>
-```
+Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
-At least for CAVE2 testing, it may be useful to set the head y ="0" as well as the wand y and z. Also that for CAVE2 the current tracking objects are as follows:
+At this points those 'getReal3D' not found Errors should be gone. You may have some warnings, but that is normal.
 
-* Head_Tracker (Head 0)
-* Xbox360 (Wand 1)
-* Wand_Batman (Wand 2 - Default PS3 Navigation controller for CAVE2)
+You are now ready to build!
+
+### Building
+Building the executable for CAVE2 is no different than any other Desktop build.
+
+![Unity Executable Build](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/UnityBuild.jpg)
+
+1. From the Unity editor, go to File/Build Settings
+2. Select Build
+3. Save your build in the following location `E:/Unity Binaries/CAVE2 Test Applications`
+ * This is also linked to Favorites on the left toolbar of the Windows Explorer window
+ * As before, create a directory with your name or if part of a class [class number]/[Team name]
+ 
+## Running on CAVE2
+### Switching the CAVE2 Cluster to Windows
+
+[Under revision 2016-9-12]
+ 
+### getReal3D Launcher
+
+![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_MasterDesktop.jpg)
+
+After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2). Note that there is a version 2.2 and version 3.x of getReal3D. Make sure you're using 3.x version.
+
+Also make sure trackD is running (3). If you find head tracking isn't working, it may not be running. In this case open the desktop shortcut for trackD (4)
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+
+There are three tabs in the getReal3D launcher: Configration, Status, and Cluster Games List.
+
+#### Status
+Once CAVE2 is booted into Windows, the status window should show green checkboxes for all 37 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-Status.jpg)
+
+After all nodes are green you will be able to modify the Cluster Games List.
+
+#### Configration
+Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
+* Typically the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
+
+Make sure the controller you want is selected before moving on to the Cluster Games List.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-Config.jpg)
+
+#### Cluster Games List
+This windows lists all the currently loaded games on the CAVE2 cluster. A green thumbs up denotes that the game is up to date and synchronized on the cluster. Red thumbs down shows that the version of the plugin on that game is either out of date or not current across the cluster.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+
+To add you game to the list:
+
+1. Click on the blue plus at the bottom of the launcher and select your game in the explorer window.
+  * Depending on the size of your application this will take a several seconds to a few minutes to load and copy the game across the cluster.
+
+2. Once the game is loaded, you game should be listed with a green thumbs up and the Launch button in the lower left should be active
+3. Click launch to start your game in CAVE2!
+
 
 ## Appendix A: Omicron-Unity package
 ### OmicronManager and CAVE2Manager

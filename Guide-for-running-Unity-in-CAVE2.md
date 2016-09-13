@@ -146,7 +146,7 @@ Next we will setup a green marker to represent the head position of the player. 
 [Thing 3]
 
 ## Omicron Player Controller
-We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2.
+We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro or platform dependent functions until building on CAVE2.
 
 ![OmicronPlayerController](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronPlayerController.jpg)
 
@@ -154,7 +154,7 @@ The OmicronPlayerController also includes the CAVE2 screen geometry, allowing us
 
 ![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2ScreenSimulator.jpg)
 
-Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki).
+Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki#omicron-player-controller).
 
 ## Building on CAVE2
 Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.

@@ -146,7 +146,15 @@ Next we will setup a green marker to represent the head position of the player. 
 [Thing 3]
 
 ## Omicron Player Controller
-[Overview of controller more advanced features]
+We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2.
+
+![OmicronPlayerController](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronPlayerController.jpg)
+
+The OmicronPlayerController also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
+
+![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2ScreenSimulator.jpg)
+
+Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki).
 
 ## Building on CAVE2
 Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
@@ -250,18 +258,6 @@ The Omicron Manager also works with the CAVE2Manager to help simplify event hand
 ![InputManager](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InputManager.jpg)
 
 Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
-
-### Omicron Player Controller
-
-We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro until building on CAVE2.
-
-![OmicronPlayerController](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronPlayerController.jpg)
-
-The OmicronPlayerController also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
-
-![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2ScreenSimulator.jpg)
-
-Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki).
 
 ## Specific Examples
 See [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples)

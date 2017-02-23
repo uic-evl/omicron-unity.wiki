@@ -4,6 +4,9 @@
 
 **getReal3D Version:** 3.3.4
 
+**UNDER REVISION:**
+I recommend referencing [Guide for running Unity in CAVE2](https://github.com/arthurnishimoto/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2) until further notice.
+
 ## Overview
 This tutorial will provide step-by-step instructions for building a simple Unity3D environment on a desktop/laptop development machine for deployment on a CAVE2(TM) system using the Omicron-Unity package.
 

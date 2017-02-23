@@ -1,8 +1,8 @@
-> **Last revision:** 7 February 2016 (WIP) </p>
+> **Last revision:** 23 February 2016 (WIP) </p>
 
-**Unity Version:** 5.2.3
+**Unity Version:** 5.4.3
 
-**getReal3D Version:** 3.2.x
+**getReal3D Version:** 3.3.4
 
 ## Overview
 This tutorial will provide step-by-step instructions for building a simple Unity3D environment on a desktop/laptop development machine for deployment on a CAVE2(TM) system using the Omicron-Unity package.
@@ -34,13 +34,13 @@ The CAVE2-Omicron Equivalent:
 int wandID = 1; // Wand 1
 
 void Update() {
-  float forward = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
-  float strafe = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
+  float forward = CAVE2.Input.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
 
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-  if( CAVE2Manager.GetButtonDown(wandID, CAVE2Manager.Button.Button3) )
+  if( CAVE2.Input.GetButtonDown(wandID, CAVE2Manager.Button.Button3) )
   {
     // Fire
   }
@@ -62,7 +62,7 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of January 2016, Unity 5.2.3 is the latest version of Unity supported by getReal3D (v3.2) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
+As of February 2016, Unity 5.4.3 is the latest version of Unity supported by getReal3D (v3.3.4) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive. Unity 5.5.0 is functioning, but given that 5.5 projects are incompatible with 5.4, we advise not moving to 5.5 until further testing is done.
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 

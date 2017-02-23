@@ -1,8 +1,8 @@
-> **Last revision:** 12 September 2016 (WIP)</p>
+> **Last revision:** 23 February 2016 (WIP)</p>
 
-**Latest Supported Unity Version:** 5.3.6
+**Latest Supported Unity Version:** 5.4.3
 
-**getReal3D Version:** 3.3
+**getReal3D Version:** 3.3.4
 
 ## Introduction
 The purpose of this guide is to provide an overview of using the Unity3D game engine on the CAVE2(TM) Hybrid-Reality Environment. This guide will provide step-by-step instructions for building a simple Unity3D environment on a desktop/laptop development machine for deployment on a CAVE2(TM) system using the Omicron-Unity package.
@@ -34,13 +34,13 @@ The CAVE2-Omicron Equivalent:
 int wandID = 1; // Wand 1
 
 void Update() {
-  float forward = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
-  float strafe = CAVE2Manager.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
+  float forward = CAVE2.Input.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
 
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-  if( CAVE2Manager.GetButtonDown(wandID, CAVE2Manager.Button.Button3) )
+  if( CAVE2.Input.GetButtonDown(wandID, CAVE2.Input.Button.Button3) )
   {
     // Fire
   }
@@ -80,9 +80,9 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of September 12, 2016, Unity 5.3.6 is the latest version of Unity supported by getReal3D (v3.3) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
+As of February 23, 2016, Unity 5.4.3 is the latest version of Unity supported by getReal3D (v3.3.4) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
-It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 5.3.6. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity.
+It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 5.3.6. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. Scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4. Unity 5.5.0 is currently being tested for use in CAVE2.
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 

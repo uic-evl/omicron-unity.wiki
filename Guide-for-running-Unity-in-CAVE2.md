@@ -245,11 +245,18 @@ We've developed our own player controller with similar functionality to the getR
 
 ![CAVE2PlayerController](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2PlayerController.jpg)
 
-The OmicronPlayerController also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
+The CAVE2 Player Controller also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
 
 ![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenSimulator.jpg)
 
-Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki#omicron-player-controller).
+One of the child objects of the CAVE2 Player Controller is the CAVE2ScreenMask. Clicking on this in the Hierarchy and looking at the inspector will show the CAVE2 Screen Mask Renderer script. This controls how the screen mask, representing the area of the scene not visible on the CAVE2 displays. There are 3 options for rendering in the editor:
+* None - completely hides the overlay
+* Background - shows the screen frame, but objects inside the CAVE2 space are still visible (default)
+* Overlay - hides any objects not visible in CAVE2.
+
+![CAVE2ScreenMask](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenMask.jpg)
+CAVE2 Screen Mask (Left to Right): None, Background, Overlay
+
 
 ## Building on CAVE2
 Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.

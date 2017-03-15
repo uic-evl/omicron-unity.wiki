@@ -337,7 +337,8 @@ After all nodes are green you will be able to modify the Cluster Games List.
 
 #### Configration
 Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
-* Typically the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
+* By default the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
+* The typically used configs will be listed at the top as '0 DEMO - ....'
 
 Make sure the controller you want is selected before moving on to the Cluster Games List.
 

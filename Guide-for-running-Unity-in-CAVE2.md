@@ -1,4 +1,4 @@
-> **Last revision:** 23 February 2016 (WIP)</p>
+> **Last revision:** 14 March 2017</p>
 
 **Latest Supported Unity Version:** 5.4.3
 
@@ -34,8 +34,8 @@ The CAVE2-Omicron Equivalent:
 int wandID = 1; // Wand 1
 
 void Update() {
-  float forward = CAVE2.Input.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickUD) * 5;
-  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2Manager.Axis.LeftAnalogStickLR) * 5;
+  float forward = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
 
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
@@ -53,7 +53,7 @@ The CAVE2 Hybrid-Reality Environment consists of 18 display nodes, one master no
 ![CAVE2 Coordinate System also showing tracking cameras and speakers](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png)
 
 ### Tracking System and Input Devices
-CAVE2 using a Vicon infrared optical tracking system to track one or more tracked objects. Each object consists of a unique arrangement of retro-reflective markers. These markers allows the tracking system to determine the position and orientation of the object within CAVE2.
+CAVE2 using a Vicon infrared optical tracking system to track one or more tracked objects. Each object consists of a unique arrangement of retro-reflective markers. These markers allow the tracking system to determine the position and orientation of the object within CAVE2.
 
 ![CAVE2 Tracked Objects](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_TrackedObjects.jpg)
 
@@ -86,7 +86,7 @@ It is strongly recommended that you start developing on a supported version of U
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 
-## Configure a Unity project for use with the CAVE2 Simulator (WIP: 2016-2-6)
+## Configure a Unity project for use with the CAVE2 Simulator
 1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
 2. Download a release binary or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
   * Place the module-omicron folder into Assets
@@ -95,35 +95,39 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
   * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
   * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
 4. Delete the main camera from the scene
-5. Add the CAVE2-Manager prefab (module-omicron/Prefabs/CAVE2-Manager.prefab) to the scene
-6. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/Prefabs/OmicronPlayerController.prefab)
+5. Add the CAVE2-Manager prefab (module-omicron/CAVE2-Simulator/Prefabs/CAVE2-Manager.prefab) to the scene
+6. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/CAVE2-Simulator/Prefabs/CAVE2-PlayerController.prefab)
 
 ## Create a CAVE2 Player Controller
 The purpose of this exercise is to get you familiar with the various components of the CAVE2-Unity interface: How the camera works, how to map CAVE2 input controls, and how to map tracked objects to virtual objects.
 
-If you are more interested in quickly dropping a player controller and building to CAVE2, you can skip this section and instead use the provided OmicronPlayerController prefab instead.
+If you are more interested in quickly dropping a player controller and building to CAVE2, you can skip this section and instead use the provided CAVE2-PlayerController prefab instead.
 
 ### Create a CAVE2 Camera Controller
 To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
 
-1. Add the Tutorial Sample Environment prefab (module-omicron/Prefabs/Tutorial Sample Environment.prefab) to the scene and set the position to 0, 0, 0
-2. Create a new empty GameObject (GameObject/3D Object), set the transform position to 0, 0, 0 and rename it CameraController.
-3. Drag the Main Camera object to make it a child of the CameraController. Set the position of the camera to 0, 0, 0.
-4. Add the OmicronCameraController.cs script (module-omicron/Scripts/Util) to your CameraController GameObject
-  * Technical note: When getReal3D is enabled, this script is used to automatically add the getReal3D cameraUpdater  script to your main camera
+1. Create a new scene
+2. Add the CAVE2-Manager prefab to the scene by dragging and dropping the prefab into the Hierarchy (module-omicron/CAVE2-Simulator/Prefabs)
+2. Build a test environment. Try adding the Ground Plane and PhysicsCube prefabs (module-omicron/CAVE2-Simulator/Tutorial/Prefabs)
+3. Drag and drop the prefabs into the Hierarchy
+4. Create a new empty GameObject (GameObject/3D Object), set the transform position to 0, 0, 0 and rename it CameraController.
+5. Drag the Main Camera object to make it a child of the CameraController. Set the position of the camera to 0, 0, 0.
+6. Add the CAVE2CameraController.cs script (module-omicron/CAVE2-Simulator/Scripts/Util) to your CameraController GameObject
+  * Technical note: When getReal3D is enabled, this script is used to automatically add the getReal3D cameraUpdater script to your main camera
   
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronCameraController.jpg)
 
-5. Keep in mind that the CameraController position now represents the CAVE2 tracking origin (Center of the floor in CAVE2). So when inside CAVE2, the local position of the camera will be an offset of the CameraController's position.
-46. Try running the scene. Notice that the Camera child object jumps to 0, 1.5, 0. This is the simulated head tracking position of the user in the center of CAVE2 with a height of 1.5 meters. This can be changed on the CAVE2Manager script on the CAVE2-Manager object under Head Emulated Position.
-  * For positioning your player controller in the editor, you may want to set the Camera's position to 0, 1.5, 0 in the Inspector while the game is not running. It will be overridden when the game starts, but you'll have a better sense of the general perspective when the game starts.
+7. Keep in mind that the CameraController position now represents the CAVE2 tracking origin (Center of the floor in CAVE2). So when inside CAVE2, the local position of the camera will be an offset of the CameraController's position.
+8. Try running the scene. Notice that the Camera child object jumps to 0, 1.6, 0. This is the simulated head tracking position of the user in the center of CAVE2 with a height of 1.5 meters. This can be changed on the CAVE2Manager script on the CAVE2-Manager object under Head Emulated Position.
+  * For positioning your player controller in the editor, you may want to set the Camera's position to 0, 1.6, 0 in the Inspector while the game is not running. It will be overridden when the game starts, but you'll have a better sense of the general perspective when the game starts.
+  * You can use the IJKL keys to move the head around the space. This simulates the tracked user walking in CAVE2. UO keys will rotate the head and HN will move up/down.
 
 * You should not attached anything or directly move the Main Camera GameObject.
 * If you need to have something attached to the camera, add it as a child of the camera controller.
 * Also you should not use 'Camera.main' in your scripts. I suggest you tag the CameraController object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
   * Note: By default the Main Camera is tagged "MainCamera", you will want to untag it.
 * Technical note: Which displaying on CAVE2, the getReal3D cameraUpdater script will duplicate the main camera several times and use a custom viewport. Moving an individual camera manually will result in the stereoscopic view and/or seamless windows across CAVE2 to break. There are limited customization you can do the camera, but that will require some special setup which is described in the [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples).
-
+9. A completed scene of this tutorial can be found under (module-omicron/CAVE2-Simulator/Tutorial/CAVE2 Tutorial 1 - Camera Controller.scene)
 
 ### Build a simple head-tracked player controller for CAVE2
 Next we will setup a green marker to represent the head position of the player. Note that this is separate from the camera position as there is no one single camera when Unity is running in CAVE2.
@@ -131,28 +135,119 @@ Next we will setup a green marker to represent the head position of the player. 
 1. Create a new empty GameObject. Rename it PlayerController. Set the transform position to 0, 0, 0
 2. Set the CameraController as a child of PlayerController
   *Alternatively we could make the CameraController as the PlayerController, but this separation allows for quick jumping of the camera for say cinematics where player control is not needed.
-3. Create a new 3D Sphere. Rename it 'Head'. Set the scale to 0.2, 0.2, 0.2 and make it a child of PlayerController
+3. Create a new 3D Sphere. Rename it 'Head'. Set the scale to 0.1, 0.1, 0.1 and make it a child of PlayerController
 4. Set the local position of the Head to 0, 0.9, 0
 5. Change the Material of the Head (Head/MeshRenderer/Materials/Element 0) from Default-Material to Default-Green
-6. Add the OmicronMocapUpdater.cs script (module-omicron/Scripts/Updaters) to the Head
-7. Set the Preset Mocap Object on the script to 'Head 1'.
+6. Add the CAVE2MocapUpdater.cs script (module-omicron/CAVE2-Simulator/Scripts/Updaters) to the Head
+7. Set the sourceID to 0 (Primary head tracker)
 8. Run the Unity scene
-  * Note that the head jumps to the camera position at 0, 1.5, 0 and the OmicronMocapUpdater mocapID is automatically set to match the Head 1 Mocap ID in the CAVE2 Manager script (default: 0)
+  * Note that the head jumps to the camera position at 0, 1.6, 0.
+9. A completed scene of this tutorial can be found under (module-omicron/CAVE2-Simulator/Tutorial/CAVE2 Tutorial 2 - Head Tracking.scene)
+
+SourceIDs used to identify all tracked objects registered with CAVE2. These can be accessed in your scripts by using the following: 
+```
+// From CAVE2MocapUpdater.cs ------------------------------------------
+public void Update()
+{
+	// Mocap source IDs can correspond to any tracked object such as
+	// common head/wand or custom objects
+	transform.localPosition = CAVE2.GetMocapPosition(sourceID);
+	transform.localRotation = CAVE2.GetMocapRotation(sourceID);
+	
+	// For convience, you can use GetHead(), GetWand() to get the
+	// default head and wand trackers
+	// Primary head tracker (Head 1 == sourceID 0)
+	transform.localPosition = CAVE2.GetHeadPosition(1);
+	transform.localRotation = CAVE2.GetHeadRotation(1);
+	
+	// Primary wand tracker (Wand 1 == sourceID 1)
+	transform.localPosition = CAVE2.GetWandPosition(1);
+	transform.localRotation = CAVE2.GetWandRotation(1);
+	
+	// Secondary head tracker (Head 2 == sourceID 2)
+	transform.localPosition = CAVE2.GetHeadPosition(2);
+	transform.localRotation = CAVE2.GetHeadRotation(2);
+	
+	// Secondary wand tracker (Wand 2 == sourceID 3)
+	transform.localPosition = CAVE2.GetWandPosition(2);
+	transform.localRotation = CAVE2.GetWandRotation(2);
+	
+	// The Head/Wand IDs are mapped to mocap sourceIDs
+	// in CAVE2Manager.cs
+}
+// ----------------------------------------------------------------------------
+```
 
 ### Add basic movement to the player controller using the CAVE2 simulator
-[Thing 2]
+At this point you probably want to move in the virtual world beyond the physical size of CAVE2. As previously mentioned, you might be familiar with basic movement in Unity using the following:
+```
+void Update() {
+  float forward = Input.GetAxis("Vertical") * 5;
+  float strafe = Input.GetAxis("Horizontal") * 5;
 
-### Build a basic wand controller to have a virtual object appear where the wand is
-[Thing 3]
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-## Omicron Player Controller
+  if( Input.GetButtonDown("Fire1") )
+  {
+    // Fire
+  }
+}
+```
+
+This works great on with a keyboard or a gamepad on a single machine, but to run on CAVE2, you'll need to use some special calls to make sure the entire cluster receives the movement command from the wand controller.
+```
+// From SimpleWalkController.cs (module-omicron/CAVE2-Simulator/Scripts/Examples)
+
+int wandID = 1; // Wand 1
+
+void Update() {
+  float forward = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
+
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
+
+  if( CAVE2.Input.GetButtonDown(wandID, CAVE2.Input.Button.Button3) )
+  {
+    // Fire
+  }
+}
+```
+
+### Add a basic wand controller to have a virtual object appear where the wand is
+If you want to have a GameObject mapped to a tracked marker like the wand, the most basic way to do that would be similar to how we added a sphere for the head:
+1. Create a new 3D Sphere. Rename it 'Wand'. Set the scale to 0.2, 0.2, 0.2 and make it a child of PlayerController
+2. Set the local position of the Wand to 0, 0.9, 0
+3. Change the Material of the Wand (Head/MeshRenderer/Materials/Element 0) from Default-Material to Default-Blue
+4. Add the CAVE2MocapUpdater.cs script (module-omicron/CAVE2-Simulator/Scripts/Updaters) to the Wand
+5. Set the sourceID to 1 (Primary wand tracker)
+6. A completed scene of this tutorial and the basic movement one can be found under (module-omicron/CAVE2-Simulator/Tutorial/CAVE2 Tutorial 3 - Simple Walk Controller.scene)
+
+Testing this in CAVE2, you should now have a blue sphere floating at the position of the wand controller (more specifically the center of the markers). We'll apply an offset so we can accurately place an object; say a model of the wand in the exact position of the wand so that it looks like you're gripping the handle of the virtual object.
+
+![Sphere at wand position](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/WandSphere.jpg)
+
+The CAVE2 simulator also provides a wand prefab designed to match the size and shape of CAVE2's wand. Wand.prefab can be found in (module-omicron/CAVE2-Simulator/Prefabs) and can be added as a child of the PlayerController. Recalling how the head was constructed, the Wand prefab is designed as follows:
+* Root 'Wand' object
+	* Contains the WandMocapUpdater.cs, which is similar to the CAVE2MocapUpdater.cs but has a reference to the visible wand model. This script gets the offset between the tracking center and the wand model stored in CAVE2InputManager to correctly offset the Wand handle with the physical wand in your hand.
+	
+![Wand object with Mocap Updater](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/WandPrefab1.jpg)
+
+* The 'Navigation' child object contains the CAVE2WandVisualUpdater.cs script. This grabs the inputs from the CAVE2 Input Manager and highlights the appropriate buttons which are its children.
+
+![Navigation child with Visual Updater](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/WandPrefab2.jpg)
+
+The convenient part of this setup is that attaching an object as a child of Navigation which has its handle at its local origin will appear to be in the user's hand.
+
+## CAVE2 Player Controller
 We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro or platform dependent functions until building on CAVE2.
 
-![OmicronPlayerController](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronPlayerController.jpg)
+![CAVE2PlayerController](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2PlayerController.jpg)
 
 The OmicronPlayerController also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
 
-![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2ScreenSimulator.jpg)
+![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenSimulator.jpg)
 
 Additional information on these components and how to use them can be found on the [Module-omicron wiki](https://github.com/arthurnishimoto/module-omicron/wiki#omicron-player-controller).
 
@@ -167,7 +262,7 @@ You should add your project into a subfolder of that directory with your name. S
 ### Adding the getReal3D Plugin
 The getReal3D plugin has to be enabled before creating build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
 
-![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DEFINE_getReal3D.jpg)
+![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/DEFINE_getReal3D.jpg)
 
 1. From the Unity editor, go to File/Build Settings
 2. Select Player Settings
@@ -175,11 +270,11 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 4. Press enter to save changes (if you click out before that, the text box will clear)
 5. You should now see some Errors related to 'getReal3D' not being found.
 
-![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CustomPackage.jpg)
+![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CustomPackage.jpg)
 
 6. From the Unity editor, go to Assets/Import Package/Custom Package
 7. Navigate to `E:/Unity Packages`
-8. Select the latest getReal3D plugin. As of Feb. 2016: 'getReal3D_Plugin_3.2.3.657.unitypackage' 
+8. Select the latest getReal3D plugin. As of Mar. 2017: 'getReal3D_Plugin_3.3.4.800.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
@@ -190,7 +285,7 @@ You are now ready to build!
 ### Building
 Building the executable for CAVE2 is no different than any other Desktop build.
 
-![Unity Executable Build](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/UnityBuild.jpg)
+![Unity Executable Build](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/UnityBuild.jpg)
 
 1. From the Unity editor, go to File/Build Settings
 2. Select Build
@@ -201,24 +296,35 @@ Building the executable for CAVE2 is no different than any other Desktop build.
 ## Running on CAVE2
 ### Switching the CAVE2 Cluster to Windows
 
-[Under revision 2016-9-12]
+CAVE2 is typically running in Linux. Before you can run your Unity application, you will have to switch the inputs on the displays to Windows. This is done by the iPad interface on the left of the CAVE2 entrance.
+
+1. If not already on the Home page, click Home
+2. Click Linux_Windows at the bottom of the Home page
+![Sabi Home](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_Sabi_Home.jpg)
  
+3. Click Switch to Windows
+ * The cluster will now switch the displays to windows one row at a time starting from the top.
+ * This should only take about 30 seconds.
+ * The displays will flicker until all 4 rows have switched (Grey background with CAVE2 & EVL logos, blue Lyra text)
+ * Occationally a screen will stay in Linux mode (Metallic background, CAVE2 image, Orange Lyra text), if this is the case press the Windows row button for the row that screen is on.
+ 
+![Sabi LinuxWindows](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_Sabi_WindowsSwitch.jpg)
 ### getReal3D Launcher
 
-![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2_MasterDesktop.jpg)
+![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
 
 After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2). Note that there is a version 2.2 and version 3.x of getReal3D. Make sure you're using 3.x version.
 
 Also make sure trackD is running (3). If you find head tracking isn't working, it may not be running. In this case open the desktop shortcut for trackD (4)
 
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-GameList.jpg)
 
 There are three tabs in the getReal3D launcher: Configration, Status, and Cluster Games List.
 
 #### Status
 Once CAVE2 is booted into Windows, the status window should show green checkboxes for all 37 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
 
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-Status.jpg)
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Status.jpg)
 
 After all nodes are green you will be able to modify the Cluster Games List.
 
@@ -228,12 +334,12 @@ Before running your application, make sure the correct configuration file is loa
 
 Make sure the controller you want is selected before moving on to the Cluster Games List.
 
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-Config.jpg)
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Config.jpg)
 
 #### Cluster Games List
 This windows lists all the currently loaded games on the CAVE2 cluster. A green thumbs up denotes that the game is up to date and synchronized on the cluster. Red thumbs down shows that the version of the plugin on that game is either out of date or not current across the cluster.
 
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-GameList.jpg)
 
 To add you game to the list:
 
@@ -337,3 +443,4 @@ RPC allow the following types to be passed as parameters:
 * Primitive types: bool, byte, char, short, int, uint, float, string
 * Unity types: Vector2, Vector3, Quaternion, Color, Color32
 * getReal3D types: ClusterView
+

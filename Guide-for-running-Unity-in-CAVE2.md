@@ -1,8 +1,8 @@
-> **Last revision:** 14 March 2017</p>
+> **Last revision:** 1 October 2017</p>
 
-**Latest Supported Unity Version:** 5.4.3
+**Latest Supported Unity Version:** 5.6.3f1
 
-**getReal3D Version:** 3.3.4
+**getReal3D Version:** 3.4.4
 
 ## Contents
 * [Overview of CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#overview-of-cave2)
@@ -94,9 +94,9 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of February 23, 2016, Unity 5.4.3 is the latest version of Unity supported by getReal3D (v3.3.4) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
+As of October 1, 2017, Unity 5.6.3f1 is the latest version of Unity supported by getReal3D (v3.4.4) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
-It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 5.3.6. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. Scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4. Unity 5.5.0 is currently being tested for use in CAVE2.
+It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 5.6.3. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. Scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4. Unity 2017.1.1 is currently being tested for use in CAVE2.
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 
@@ -109,8 +109,8 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
   * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
   * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
 4. Delete the main camera from the scene
-5. Add the CAVE2-Manager prefab (module-omicron/CAVE2-Simulator/Prefabs/CAVE2-Manager.prefab) to the scene
-6. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/CAVE2-Simulator/Prefabs/CAVE2-PlayerController.prefab)
+5. Add the CAVE2-Manager prefab (module-omicron/CAVE2/Prefabs/CAVE2-Manager.prefab) to the scene
+6. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/CAVE2/Prefabs/CAVE2-PlayerController.prefab)
 
 ## Create a CAVE2 Player Controller
 The purpose of this exercise is to get you familiar with the various components of the CAVE2-Unity interface: How the camera works, how to map CAVE2 input controls, and how to map tracked objects to virtual objects.
@@ -121,12 +121,12 @@ If you are more interested in quickly dropping a player controller and building 
 To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
 
 1. Create a new scene
-2. Add the CAVE2-Manager prefab to the scene by dragging and dropping the prefab into the Hierarchy (module-omicron/CAVE2-Simulator/Prefabs)
-2. Build a test environment. Try adding the Ground Plane and PhysicsCube prefabs (module-omicron/CAVE2-Simulator/Tutorial/Prefabs)
+2. Add the CAVE2-Manager prefab to the scene by dragging and dropping the prefab into the Hierarchy (module-omicron/CAVE2/Prefabs)
+2. Build a test environment. Try adding the Ground Plane and PhysicsCube prefabs (module-omicron/CAVE2/Tutorial/Prefabs)
 3. Drag and drop the prefabs into the Hierarchy
 4. Create a new empty GameObject (GameObject/3D Object), set the transform position to 0, 0, 0 and rename it CameraController.
 5. Drag the Main Camera object to make it a child of the CameraController. Set the position of the camera to 0, 0, 0.
-6. Add the CAVE2CameraController.cs script (module-omicron/CAVE2-Simulator/Scripts/Util) to your CameraController GameObject
+6. Add the CAVE2CameraController.cs script (module-omicron/CAVE2/Scripts/Util) to your CameraController GameObject
   * Technical note: When getReal3D is enabled, this script is used to automatically add the getReal3D cameraUpdater script to your main camera
   
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/OmicronCameraController.jpg)
@@ -141,22 +141,22 @@ To setup a Unity application to display correctly in CAVE2, you will need to con
 * Also you should not use 'Camera.main' in your scripts. I suggest you tag the CameraController object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
   * Note: By default the Main Camera is tagged "MainCamera", you will want to untag it.
 * Technical note: Which displaying on CAVE2, the getReal3D cameraUpdater script will duplicate the main camera several times and use a custom viewport. Moving an individual camera manually will result in the stereoscopic view and/or seamless windows across CAVE2 to break. There are limited customization you can do the camera, but that will require some special setup which is described in the [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples).
-9. A completed scene of this tutorial can be found under (module-omicron/CAVE2-Simulator/Tutorial/CAVE2 Tutorial 1 - Camera Controller.scene)
+9. A completed scene of this tutorial can be found under (module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 1 - Camera Controller.scene)
 
 ### Build a simple head-tracked player controller for CAVE2
 Next we will setup a green marker to represent the head position of the player. Note that this is separate from the camera position as there is no one single camera when Unity is running in CAVE2.
 
 1. Create a new empty GameObject. Rename it PlayerController. Set the transform position to 0, 0, 0
 2. Set the CameraController as a child of PlayerController
-  *Alternatively we could make the CameraController as the PlayerController, but this separation allows for quick jumping of the camera for say cinematics where player control is not needed.
+  * Alternatively we could make the CameraController as the PlayerController, but this separation allows for quick jumping of the camera for say cinematics where player control is not needed.
 3. Create a new 3D Sphere. Rename it 'Head'. Set the scale to 0.1, 0.1, 0.1 and make it a child of PlayerController
 4. Set the local position of the Head to 0, 0.9, 0
 5. Change the Material of the Head (Head/MeshRenderer/Materials/Element 0) from Default-Material to Default-Green
-6. Add the CAVE2MocapUpdater.cs script (module-omicron/CAVE2-Simulator/Scripts/Updaters) to the Head
+6. Add the CAVE2MocapUpdater.cs script (module-omicron/CAVE2/Scripts/Updaters) to the Head
 7. Set the sourceID to 0 (Primary head tracker)
 8. Run the Unity scene
   * Note that the head jumps to the camera position at 0, 1.6, 0.
-9. A completed scene of this tutorial can be found under (module-omicron/CAVE2-Simulator/Tutorial/CAVE2 Tutorial 2 - Head Tracking.scene)
+9. A completed scene of this tutorial can be found under (module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 2 - Head Tracking.scene)
 
 SourceIDs used to identify all tracked objects registered with CAVE2. These can be accessed in your scripts by using the following: 
 ```
@@ -211,7 +211,7 @@ void Update() {
 
 This works great on with a keyboard or a gamepad on a single machine, but to run on CAVE2, you'll need to use some special calls to make sure the entire cluster receives the movement command from the wand controller.
 ```
-// From SimpleWalkController.cs (module-omicron/CAVE2-Simulator/Scripts/Examples)
+// From SimpleWalkController.cs (module-omicron/CAVE2/Scripts/Examples)
 
 int wandID = 1; // Wand 1
 
@@ -234,15 +234,15 @@ If you want to have a GameObject mapped to a tracked marker like the wand, the m
 1. Create a new 3D Sphere. Rename it 'Wand'. Set the scale to 0.2, 0.2, 0.2 and make it a child of PlayerController
 2. Set the local position of the Wand to 0, 0.9, 0
 3. Change the Material of the Wand (Head/MeshRenderer/Materials/Element 0) from Default-Material to Default-Blue
-4. Add the CAVE2MocapUpdater.cs script (module-omicron/CAVE2-Simulator/Scripts/Updaters) to the Wand
+4. Add the CAVE2MocapUpdater.cs script (module-omicron/CAVE2/Scripts/Updaters) to the Wand
 5. Set the sourceID to 1 (Primary wand tracker)
-6. A completed scene of this tutorial and the basic movement one can be found under (module-omicron/CAVE2-Simulator/Tutorial/CAVE2 Tutorial 3 - Simple Walk Controller.scene)
+6. A completed scene of this tutorial and the basic movement one can be found under (module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 3 - Simple Walk Controller.scene)
 
 Testing this in CAVE2, you should now have a blue sphere floating at the position of the wand controller (more specifically the center of the markers). We'll apply an offset so we can accurately place an object; say a model of the wand in the exact position of the wand so that it looks like you're gripping the handle of the virtual object.
 
 ![Sphere at wand position](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/WandSphere.jpg)
 
-The CAVE2 simulator also provides a wand prefab designed to match the size and shape of CAVE2's wand. Wand.prefab can be found in (module-omicron/CAVE2-Simulator/Prefabs) and can be added as a child of the PlayerController. Recalling how the head was constructed, the Wand prefab is designed as follows:
+The CAVE2 simulator also provides a wand prefab designed to match the size and shape of CAVE2's wand. Wand.prefab can be found in (module-omicron/CAVE2/Prefabs) and can be added as a child of the PlayerController. Recalling how the head was constructed, the Wand prefab is designed as follows:
 * Root 'Wand' object
 	* Contains the WandMocapUpdater.cs, which is similar to the CAVE2MocapUpdater.cs but has a reference to the visible wand model. This script gets the offset between the tracking center and the wand model stored in CAVE2InputManager to correctly offset the Wand handle with the physical wand in your hand.
 	
@@ -285,17 +285,15 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 
 ![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/DEFINE_getReal3D.jpg)
 
-1. From the Unity editor, go to File/Build Settings
-2. Select Player Settings
-3. In the Inspector, scroll down to Configuration/Scripting Define Symbols and add USING_GETREAL3D
-4. Press enter to save changes (if you click out before that, the text box will clear)
-5. You should now see some Errors related to 'getReal3D' not being found.
+1. From the Unity editor, go to Omicron/Configure for CAVE2 Build
+ * Technical note: This essentially sets 'USING_GETREAL3D as a Scripting Define Symbol under File/Build Settings/Player Settings/PC, Mac & Linux Standalone/Other Settings
+2. You should now see some Errors related to 'getReal3D' not being found.
 
 ![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CustomPackage.jpg)
 
-6. From the Unity editor, go to Assets/Import Package/Custom Package
-7. Navigate to `E:/Unity Packages`
-8. Select the latest getReal3D plugin. As of Mar. 2017: 'getReal3D_Plugin_3.3.4.800.unitypackage' 
+3. From the Unity editor, go to Assets/Import Package/Custom Package
+4. Navigate to `E:/Unity Packages`
+5. Select the latest getReal3D plugin. As of Mar. 2017: 'getReal3D_Plugin_3.4.4.934.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 

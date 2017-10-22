@@ -138,8 +138,6 @@ To setup a Unity application to display correctly in CAVE2, you will need to con
 
 * You should not attached anything or directly move the Main Camera GameObject.
 * If you need to have something attached to the camera, add it as a child of the camera controller.
-* Also you should not use 'Camera.main' in your scripts. I suggest you tag the CameraController object as MainCamera and use GameObject.FindGameObjectWithTag("MainCamera") instead.
-  * Note: By default the Main Camera is tagged "MainCamera", you will want to untag it.
 * Technical note: Which displaying on CAVE2, the getReal3D cameraUpdater script will duplicate the main camera several times and use a custom viewport. Moving an individual camera manually will result in the stereoscopic view and/or seamless windows across CAVE2 to break. There are limited customization you can do the camera, but that will require some special setup which is described in the [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples).
 9. A completed scene of this tutorial can be found under (module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 1 - Camera Controller.scene)
 
@@ -253,6 +251,10 @@ The CAVE2 simulator also provides a wand prefab designed to match the size and s
 ![Navigation child with Visual Updater](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/WandPrefab2.jpg)
 
 The convenient part of this setup is that attaching an object as a child of Navigation which has its handle at its local origin will appear to be in the user's hand.
+
+A scene with the wand prefab which will let you point and drag the cubes can be found under (module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 3A - Simple Walk Controller (Wand prefab).scene)
+
+* For this scene, we modified the camera near clipping plane to 0.1 (from 0.3) to allow the wand (or any object) to be viewable from the camera if it is 0.1 meters from the camera or farther. A part of the wand prefab would be clipped at with the default at 0.3 meters.
 
 ## CAVE2 Player Controller
 We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro or platform dependent functions until building on CAVE2.

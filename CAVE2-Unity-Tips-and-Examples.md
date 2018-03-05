@@ -1,10 +1,41 @@
-> **Last revision:** 14 January 2016</p>
+> **Last revision:** 5 March 2018</p>
 
-**Unity Version:** 5.2.3
+**Unity Version:** 5.4.2
 
-**getReal3D Version:** 3.2.x
+**getReal3D Version:** 3.4.x
 
 ## CAVE2 Unity Tips and Specific Examples
+
+### LoadScene
+When loading a different scene file in Unity, typically you use something like this:
+```
+UnityEngine.SceneManagement.SceneManager.LoadScene("Scene Name");
+```
+However since CAVE2 is a cluster of machines, running just this code can cause the level to load only on a few machines or just on the master node. Instead you can use the following code which is also included in the tutorial scripts (module-omicron/CAVE2/Tutorial/Scripts):
+```
+using UnityEngine;
+using System.Collections;
+
+public class CAVE2LoadScene : MonoBehaviour {
+
+    [SerializeField]
+    string nextLevelName = "Cube World Example";
+    private void OnTriggerEnter(Collider other)
+    {
+        // When using the CAVE2 Player Controller, the Head Sphere (child of Head)
+        // is the trigger, not the body/capsule collider or center of CAVE2
+        if(other.CompareTag("Player"))
+        {
+            // Normally to load a scene in Unity use use this:
+            // UnityEngine.SceneManagement.SceneManager.LoadScene("Cube World Example"); // Or using the scene build index (int) 
+
+            // To properly load a scene on the CAVE2 cluster use this instead:
+            CAVE2.LoadScene(nextLevelName);
+        }
+    }
+}
+```
+
 
 ### Particle Systems
 Depending on what you're using a particle system for, you may or may not use a cluster view. For a fly-by starfield or dust storm the performance cost of syncing the particles may be too high.

@@ -2,14 +2,35 @@
 
 **Unity Version:** 5.4.2
 
-**getReal3D Version:** 3.4.x
+**getReal3D Version:** 3.5.x
 
 # CAVE2 Unity Tips and Specific Examples
 
 ## Contents
+* [Collisions with Self](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#collisions-with-self)
 * [LoadScene](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#loadscene)
 * [Tracking System and Input](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
-* [Depth Levels and Clipping Planes](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#depth-levels-and-clipping-planes)
+* [Customizing the Camera](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-camera)
+
+### Collisions with Self
+The CAVE2 Player Controller has 4 main colliders: Head, Body, Wand 1, and Wand2. Each of these colliders allows the player to interact with the virtual world through direct contact.
+
+However one known side effect of how this is currently implemented is when one of these colliders interact with one another. You might see this as a sudden sliding of the player when you hold the wand to your side or otherwise near your head or body*.
+
+* In this context, the player's body is a cylinder collider from below the player's head and extending to the floor.
+
+In order to correct this, we use [Unity's physics layers](https://docs.unity3d.com/Manual/LayerBasedCollision.html) by placing the entire CAVE2-PlayerController object under its own 'Interactor' layer.
+
+1. Click on your 'CAVE2-PlayerController' object
+2. In the inspector, click the dropdown next to 'Layers' (This will either be 'Default' or blank)
+  * If it says 'Interactor' you're probably already set
+3. Click on 'Add Layer' from the dropdown
+4. Under one of the blank User Layers, add one called 'Interactor'
+5. Click on 'CAVE2-PlayerController' again and select your new 'Interactor' layer from the dropdown and click 'Yes, apply to children'
+6. Next set the physics layers. (Edit/Project Settings/Physics)
+7. In the Layer Collision Matrix, find the one where Interactor and Interactor intersect and uncheck that box.
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InteractorPhysicsLayer.png)
 
 ### LoadScene
 When loading a different scene file in Unity, typically you use something like this:

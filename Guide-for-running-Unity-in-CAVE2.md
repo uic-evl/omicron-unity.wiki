@@ -1,4 +1,4 @@
-> **Last revision:** 23 October 2017</p>
+> **Last revision:** 21 March 2018</p>
 
 **Latest Supported Unity Version:** 5.6.3f1
 
@@ -48,13 +48,13 @@ The CAVE2-Omicron Equivalent:
 int wandID = 1; // Wand 1
 
 void Update() {
-  float forward = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
-  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
+  float forward = CAVE2.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
 
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-  if( CAVE2.Input.GetButtonDown(wandID, CAVE2.Input.Button.Button3) )
+  if( CAVE2.GetButtonDown(wandID, CAVE2.Button.Button3) )
   {
     // Fire
   }
@@ -220,7 +220,7 @@ void Update() {
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-  if( CAVE2.Input.GetButtonDown(wandID, CAVE2.Input.Button.Button3) )
+  if( CAVE2.Input.GetButtonDown(wandID, CAVE2.Button.Button3) )
   {
     // Fire
   }

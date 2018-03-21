@@ -214,13 +214,13 @@ This works great on with a keyboard or a gamepad on a single machine, but to run
 int wandID = 1; // Wand 1
 
 void Update() {
-  float forward = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
-  float strafe = CAVE2.Input.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
+  float forward = CAVE2.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
 
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-  if( CAVE2.Input.GetButtonDown(wandID, CAVE2.Button.Button3) )
+  if( CAVE2.GetButtonDown(wandID, CAVE2.Button.Button3) )
   {
     // Fire
   }

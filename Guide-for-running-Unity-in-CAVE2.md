@@ -1,8 +1,8 @@
-> **Last revision:** 21 March 2018</p>
+> **Last revision:** 18 September 2018</p>
 
-**Latest Supported Unity Version:** 5.6.3f1
+**Latest Supported Unity Version:** 2017.4.3f1
 
-**getReal3D Version:** 3.4.4
+**getReal3D Version:** 3.5.4
 
 ## Contents
 * [Overview of CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#overview-of-cave2)
@@ -94,9 +94,9 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of October 1, 2017, Unity 5.6.3f1 is the latest version of Unity supported by getReal3D (v3.4.4) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
+As of September 18, 2017, Unity 2017.4.3f1 is the latest version of Unity supported by getReal3D (v3.5.4) for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
-It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 5.6.3. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. Scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4. Unity 2017.1.1 is currently being tested for use in CAVE2.
+It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2017.4.3. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. Scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 

@@ -102,7 +102,7 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 
 ## Configure a Unity project for use with the CAVE2 Simulator
 1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
-2. Download a [release binary](https://github.com/uic-evl/omicron-unity/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
+2. Download a [release binary](https://github.com/arthurnishimoto/module-omicron/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
   * Place the module-omicron folder into Assets
 3. Remove some of the default Unity input key bindings (Edit/Project Settings/Input)
   * Under Axes/Horizontal and Axis/Vertical:

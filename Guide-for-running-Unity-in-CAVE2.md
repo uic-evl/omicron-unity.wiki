@@ -1,8 +1,8 @@
-> **Last revision:** 4 October 2018</p>
+> **Last revision:** 19 March 2019</p>
 
-**Latest Supported Unity Version:** 2017.4.3f1
+**Latest Supported Unity Version:** 2017.4.10f1
 
-**getReal3D Version:** 3.5.5
+**getReal3D Version:** 3.6.0
 
 ## Contents
 * [Overview of CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#overview-of-cave2)
@@ -62,7 +62,7 @@ void Update() {
 ```
 
 ## Overview of CAVE2
-The CAVE2 Hybrid-Reality Environment consists of 18 display nodes, one master node, and a tracking computer. Each display node is connected to four screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
+The CAVE2 Hybrid-Reality Environment consists of 6 display nodes, one master node, and a tracking computer. Each display node is connected to twelve screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
 ![CAVE2 Coordinate System also showing tracking cameras and speakers](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png)
 
@@ -94,9 +94,9 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of October 4, 2018, Unity 2017.4.3f1 is the latest version of Unity supported by getReal3D (v3.5.5) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive. Unity 2017.4.10f1 is currently being evaluated for use in CAVE2.
+As of March 19, 2019, Unity 2017.4.10f1 is the latest version of Unity supported by getReal3D (v3.6.0) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive. Unity 2018.x is currently being evaluated for use in CAVE2.
 
-It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2017.4.3. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. Scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
+It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2017.4.10. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. For example scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 
@@ -277,10 +277,10 @@ CAVE2 Screen Mask (Left to Right): None, Background, Overlay
 ## Building on CAVE2
 Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
 
-All project files should be placed in the following location in the DATA drive (E:):
-`E:/Unity Projects/`
+All project files should be placed in the following location in the DATA drive (D:):
+`D:/[Your name or Course/Team Number]/`
 
-You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number (i.e. 'CS 426 Spring 2016')
+You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number and team/group number (i.e. 'CS 426 Spring 2019/Team1')
 
 ### Adding the getReal3D Plugin
 The getReal3D plugin has to be enabled before creating build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
@@ -294,8 +294,8 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 ![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CustomPackage.jpg)
 
 3. From the Unity editor, go to Assets/Import Package/Custom Package
-4. Navigate to `E:/Unity Packages`
-5. Select the latest getReal3D plugin. As of Mar. 2017: 'getReal3D_Plugin_3.4.4.934.unitypackage' 
+4. Navigate to `D:/Unity Packages`
+5. Select the latest getReal3D plugin. As of Mar. 2019: 'getReal3D_Plugin_3.6.0.1223.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
@@ -310,30 +310,11 @@ Building the executable for CAVE2 is no different than any other Desktop build.
 
 1. From the Unity editor, go to File/Build Settings
 2. Select Build
-3. Save your build in the following location `E:/Unity Binaries/CAVE2 Test Applications`
+3. Save your build in the following location `D:/Unity Binaries/[Name/CourseNumber]`
  * This is also linked to Favorites on the left toolbar of the Windows Explorer window
  * As before, create a directory with your name or if part of a class [class number]/[Team name]
  
 ## Running on CAVE2
-### Switching the CAVE2 Cluster to Windows
-
-CAVE2 is typically running in Linux. Before you can run your Unity application, you will have to switch the inputs on the displays to Windows. This is done by the iPad interface on the left of the CAVE2 entrance.
-
-1. If not already on the Home page, click Home
-2. Click Linux_Windows at the bottom of the Home page
-![Sabi Home](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_Sabi_Home.jpg)
- 
-3. Click Switch to Windows
- * The cluster will now switch the displays to windows one row at a time starting from the top.
- * This should only take about 30 seconds.
- * The displays will flicker until all 4 rows have switched (Grey background with CAVE2 & EVL logos, blue Lyra text)
- * Occationally a screen will stay in Linux mode (Metallic background, CAVE2 image, Orange Lyra text), if this is the case press the Windows row button for the row that screen is on.
- 
-![Sabi LinuxWindows](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_Sabi_WindowsSwitch.jpg)
-### getReal3D Launcher
-
-![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
-
 After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2). Note that there is a version 2.2 and version 3.x of getReal3D. Make sure you're using 3.x version.
 
 Also make sure trackD is running (3). If you find head tracking isn't working, it may not be running. In this case open the desktop shortcut for trackD (4)
@@ -343,7 +324,7 @@ Also make sure trackD is running (3). If you find head tracking isn't working, i
 There are three tabs in the getReal3D launcher: Configration, Status, and Cluster Games List.
 
 #### Status
-Once CAVE2 is booted into Windows, the status window should show green checkboxes for all 37 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
+Once CAVE2 is booted into Windows, the status window should show green checkboxes for all 6 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
 
 ![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Status.jpg)
 
@@ -466,3 +447,22 @@ RPC allow the following types to be passed as parameters:
 * Unity types: Vector2, Vector3, Quaternion, Color, Color32
 * getReal3D types: ClusterView
 
+## Appendix C: CAVE2 prior to 2019
+### Switching the CAVE2 Cluster to Windows
+
+CAVE2 is typically running in Linux. Before you can run your Unity application, you will have to switch the inputs on the displays to Windows. This is done by the iPad interface on the left of the CAVE2 entrance.
+
+1. If not already on the Home page, click Home
+2. Click Linux_Windows at the bottom of the Home page
+![Sabi Home](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_Sabi_Home.jpg)
+ 
+3. Click Switch to Windows
+ * The cluster will now switch the displays to windows one row at a time starting from the top.
+ * This should only take about 30 seconds.
+ * The displays will flicker until all 4 rows have switched (Grey background with CAVE2 & EVL logos, blue Lyra text)
+ * Occationally a screen will stay in Linux mode (Metallic background, CAVE2 image, Orange Lyra text), if this is the case press the Windows row button for the row that screen is on.
+ 
+![Sabi LinuxWindows](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_Sabi_WindowsSwitch.jpg)
+### getReal3D Launcher
+
+![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)

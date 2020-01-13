@@ -1,16 +1,76 @@
-> **Last revision:** 5 March 2018</p>
+> **Last revision:** 12 January 2020</p>
 
-**Unity Version:** 5.4.2
+**Unity Version:** 2017.4.10
 
-**getReal3D Version:** 3.5.x
+**getReal3D Version:** 3.6.0 / 4.0.1
 
 # CAVE2 Unity Tips and Specific Examples
 
 ## Contents
+* [Customizing the Menu](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-menu)
 * [Collisions with Self](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#collisions-with-self)
 * [LoadScene](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#loadscene)
 * [Tracking System and Input](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
 * [Customizing the Camera](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-camera)
+
+### Customizing the Menu
+The CAVE2-PlayerController prefab contains a menu which can be opened using the Circle wand button (simulator: right mouse). The Circle button also doubles as select, DPad (simulator: arrow keys) to navigate menu, and Cross button (simulator: left mouse) to go back and close menu.
+
+#### Background
+The standard main menu contains a single button, System which leads to a second screen for controlling the CAVE2 Wand Navigation script (Movement mode, nav speed, etc.).
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2StandardMenu.jpg)
+
+In general when creating a new UI GameObject, note that the size and position values are generally meant for a **screen space** user interface with units in **pixels**. The CAVE2 menu is a **world space** menu where the units are **meters**. Keep this in mind when adding your own UI elements to the menu. It is suggested that you duplicate one of the existing menu items or use the provided menu template (set inactive by default) in the CAVE2 standard menu which is already scaled for the world space menu. All the existing menu items use the 'UI Images' or 'UI Text' materials this allows the UI to draw on top of all objects in the scene even if they are closer to the user than the menu (which by default is drawn on the CAVE2 display plane).
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/MenuTemplate.jpg)
+
+To customize the menus system, the menu 'window' must have an OMenu.cs. This controls all menu items inside it. Note this is a simple linear menu system where items are stacked in a single row and navigated to using up or down on the DPad. Left and right on the DPad are only used to move the slider.
+
+#### Example
+
+For this example we will add a button to the main menu that will open the template window then explain how the linear menu items can be added and used to trigger scripts in your scene.
+
+1. Open 'Cube World Example.scene'.
+2. Select the 'CAVE2-PlayerController' GameObject in the Hierarchy.
+3. Expand the 'CAVE2-PlayerController' and its child object 'CAVE2 Standard Menu'.
+4. Enable the 'Menu Template' object by clicking on it and enabling the top checkbox in the Inspector..
+    * The menu should now be visible. Next we will add a button to open in from the main menu
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/MenuTutorial1.jpg)
+
+5. Expand the 'Main Menu' GameObject (child of 'CAVE2 Standard Menu').
+6. Duplicate the 'Button - System' GameObject and rename it 'Button - Template'.
+    * Ctrl-D or right-click and select 'Duplicate'
+    * Single click on name or right-click and select 'Rename'
+7. Expand 'Button - Template' and select the 'Text' child object.
+8. In the Inspector rename the Text field in the Text (Script) to "Template >"
+    * The general convention if a button opens a new menu is to append a ">" to the end of the name
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/MenuTutorial2.jpg)
+
+9. Click back on 'Button - Template' and in the Inspector examine the On Click() function in the Button (Script)
+    * This will call a function on a script when the button is clicked on
+    * Currently it calls the ToggleMenu() on the OMenu script attached to 'CAVE2-PlayerController Menu'
+10. Click and drag the 'Menu Template' GameObject from the Hierarchy and drag it to the 'Object' field under On Click()
+11. Click on the 'No Function' dropdown under On Click(), select OMenu, and then ToggleMenu()
+    * This lists all scripts attached to this gameobject (like OMenu) and then all public functions in that script (like ToggleMenu())
+	* See the [Unity UI manual](https://docs.unity3d.com/Manual/UISystem.html) for more details
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/MenuTutorial3.jpg)
+
+12. In the scene view drag the 'Button - Template' object down so it's below 'System >"
+    * Or change the Pos Y field in the Inspector to something like 0.238
+13. Click on the 'Main Menu' GameObject and examine the O Menu (Script) and expand the 'Menu Items' list.
+    * This is the list in which menu items are navigated to in order
+14. Change the size of the 'Menu Items' to 3
+15. Drag and drop the 'Button - Template' GameObject into Element 1
+    * This adds 'Button - Template' to the list
+16. Run the game in the editor, open the menu, and examine how the template menu is now accessible!
+
+In module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 6 - Custom Menu.scene is the completed tutorial.
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/MenuTutorial4.jpg)
 
 ### Collisions with Self
 The CAVE2 Player Controller has 4 main colliders: Head, Body, Wand 1, and Wand2. Each of these colliders allows the player to interact with the virtual world through direct contact.

@@ -1,8 +1,8 @@
-> **Last revision:** 19 March 2019</p>
+> **Last revision:** 16 January 2020</p>
 
-**Latest Supported Unity Version:** 2017.4.10f1
+**Latest Supported Unity Version:** 2019.2.11f1
 
-**getReal3D Version:** 3.6.0
+**getReal3D Version:** 4.0.2
 
 ## Contents
 * [Overview of CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#overview-of-cave2)
@@ -94,9 +94,9 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of March 19, 2019, Unity 2017.4.10f1 is the latest version of Unity supported by getReal3D (v3.6.0) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive. Unity 2018.x is currently being evaluated for use in CAVE2.
+As of January 16, 2020, Unity 2019.2.11f1 is the latest version of Unity supported by getReal3D (v4.0.2) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
-It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2017.4.10. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. For example scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
+It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2019.2.11. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. For example scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
 
 The following tutorial can be downloaded from Omicron-Unity GitHub repository which contains a complete Unity project and all the steps as separate scenes in the Tutorial folder.
 
@@ -295,11 +295,15 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 
 3. From the Unity editor, go to Assets/Import Package/Custom Package
 4. Navigate to `D:/Unity Packages`
-5. Select the latest getReal3D plugin. As of Mar. 2019: 'getReal3D_Plugin_3.6.0.1223.unitypackage' 
+5. Select the latest getReal3D plugin. As of Jan. 2020: 'getReal3D_Plugin_4.0.2.1367.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
 At this points those 'getReal3D' not found Errors should be gone. You may have some warnings, but that is normal.
+
+**Unity 2018 and later**
+
+Versions of Unity after 2017 changed the way Unity builds binaries, instead of specifying the application/exe name on build, the user is now prompted for a destination folder and the exe name is determined by the 'Product Name' found in Build Settings/Player Settings.
 
 You are now ready to build!
 
@@ -315,7 +319,7 @@ Building the executable for CAVE2 is no different than any other Desktop build.
  * As before, create a directory with your name or if part of a class [class number]/[Team name]
  
 ## Running on CAVE2
-After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2). Note that there is a version 2.2 and version 3.x of getReal3D. Make sure you're using 3.x version.
+After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2).
 
 Also make sure trackD is running (3). If you find head tracking isn't working, it may not be running. In this case open the desktop shortcut for trackD (4)
 
@@ -324,16 +328,17 @@ Also make sure trackD is running (3). If you find head tracking isn't working, i
 There are three tabs in the getReal3D launcher: Configration, Status, and Cluster Games List.
 
 #### Status
-Once CAVE2 is booted into Windows, the status window should show green checkboxes for all 6 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
+The status window should show green checkboxes for all 6 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
 
 ![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Status.jpg)
 
 After all nodes are green you will be able to modify the Cluster Games List.
 
-#### Configration
+#### Configuration
 Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
 * By default the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
 * The typically used configs will be listed at the top as '0 DEMO - ....'
+* As of Jan. 2020 the recommended configuration is 'CAVE2 3.6 (1 window/column) + Backwall'
 
 Make sure the controller you want is selected before moving on to the Cluster Games List.
 

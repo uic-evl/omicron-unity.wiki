@@ -62,7 +62,7 @@ void Update() {
 ```
 
 ## Overview of CAVE2
-The CAVE2 Hybrid-Reality Environment consists of 6 display nodes, one master node, and a tracking computer. Each display node is connected to twelve screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 14 camera infrared tracking system and supports 7.1 channel audio output from Unity.
+The CAVE2 Hybrid-Reality Environment consists of 6 display nodes, one master node, and a tracking computer. Each display node is connected to twelve screens. Each display node runs a separate instance of Unity which is controlled and synchronized by the Unity instance running on the master node. CAVE2 also uses a 18 camera infrared tracking system and supports 7.1 channel audio output from Unity.
 
 ![CAVE2 Coordinate System also showing tracking cameras and speakers](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2%20Coordinate%20System.png)
 
@@ -94,7 +94,7 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of January 16, 2020, Unity 2019.2.11f1 is the latest version of Unity supported by getReal3D (v4.0.2) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
+As of January 21, 2020, Unity 2017.4.10f1 and 2019.2.11f1 are supported by getReal3D (v4.0.2) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
 It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2019.2.11. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. For example scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
 

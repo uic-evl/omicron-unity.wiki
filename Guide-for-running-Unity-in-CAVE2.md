@@ -359,6 +359,8 @@ To add you game to the list:
 2. Once the game is loaded, you game should be listed with a green thumbs up and the Launch button in the lower left should be active
 3. Click launch to start your game in CAVE2!
 
+## Specific Examples
+See [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples) for useful tips for working with getReal3D / Unity on the CAVE2 cluster. Covers topics like correcting particle rendering, custom menus, loading different scenes, and other special cases that have come up over the years.
 
 ## Appendix A: Omicron-Unity package
 ### OmicronManager and CAVE2Manager
@@ -374,9 +376,6 @@ The Omicron Manager also works with the CAVE2Manager to help simplify event hand
 ![InputManager](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InputManager.jpg)
 
 Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
-
-## Specific Examples
-See [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples)
 
 ## Appendix B: Synchronizing Unity Components (getReal3D v2.x)
 CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detection, and particle systems.

@@ -283,12 +283,12 @@ All project files should be placed in the following location in the DATA drive (
 You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number and team/group number (i.e. 'CS 426 Spring 2019/Team1')
 
 ### Adding the getReal3D Plugin
-The getReal3D plugin has to be enabled before creating build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
+The getReal3D plugin has to be installed before creating a build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
 
 ![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/DEFINE_getReal3D.jpg)
 
 1. From the Unity editor, go to Omicron/Configure for CAVE2 Build
- * Technical note: This essentially sets 'USING_GETREAL3D as a Scripting Define Symbol under File/Build Settings/Player Settings/PC, Mac & Linux Standalone/Other Settings
+  * Technical note: This essentially sets 'USING_GETREAL3D as a Scripting Define Symbol under File/Build Settings/Player Settings/PC, Mac & Linux Standalone/Other Settings
 2. You should now see some Errors related to 'getReal3D' not being found.
 
 ![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CustomPackage.jpg)
@@ -299,22 +299,24 @@ The getReal3D plugin has to be enabled before creating build for CAVE2. In prepa
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
-At this points those 'getReal3D' not found Errors should be gone. You may have some warnings, but that is normal.
-
-**Unity 2018 and later**
-
-Versions of Unity after 2017 changed the way Unity builds binaries, instead of specifying the application/exe name on build, the user is now prompted for a destination folder and the exe name is determined by the 'Product Name' found in Build Settings/Player Settings.
+At this point those 'getReal3D not found' errors should be gone. You may have some warnings, but that is normal.
 
 You are now ready to build!
 
 ### Building
 Building the executable for CAVE2 is no different than any other Desktop build.
 
-![Unity Executable Build](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/UnityBuild.jpg)
+**Unity 2018 and later**
+
+Versions of Unity after 2017 changed the way Unity builds binaries, instead of specifying the application/exe name on build, the user is now prompted for a destination folder and the exe name is determined by the 'Product Name' found in Build Settings/Player Settings. This is the name that will appear in the getReal3D launcher game list so be sure to make this a unique name.
+
+![Unity Project Name](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/UnityBuild.jpg)
 
 1. From the Unity editor, go to File/Build Settings
-2. Select Build
-3. Save your build in the following location `D:/Unity Binaries/[Name/CourseNumber]`
+2. Select Player Settings
+3. Set the name of your exe/project in 'Product Name'
+4. Select Build
+5. Save your build in the following location `D:/Unity Binaries/[Name/CourseNumber]`
  * This is also linked to Favorites on the left toolbar of the Windows Explorer window
  * As before, create a directory with your name or if part of a class [class number]/[Team name]
  

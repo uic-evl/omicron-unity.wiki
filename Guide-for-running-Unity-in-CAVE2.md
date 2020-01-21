@@ -1,4 +1,4 @@
-> **Last revision:** 16 January 2020</p>
+> **Last revision:** 21 January 2020</p>
 
 **Latest Supported Unity Version:** 2019.2.11f1
 
@@ -319,13 +319,13 @@ Building the executable for CAVE2 is no different than any other Desktop build.
  * As before, create a directory with your name or if part of a class [class number]/[Team name]
  
 ## Running on CAVE2
-After your executable is built, open up the getReal3D 3.x Launcher. This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (1) or open the desktop shortcut (2).
+After your executable is built, open up the getReal3D 4.x Launcher (1). This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (2) or open the shortcut on the desktop or in Start by pressing the Windows key (3).
 
-Also make sure trackD is running (3). If you find head tracking isn't working, it may not be running. In this case open the desktop shortcut for trackD (4)
+Also make sure trackD is running (4). If you find head tracking isn't working, it may not be running. In this case open the Start shortcut for trackD (5).
 
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
 
-There are three tabs in the getReal3D launcher: Configration, Status, and Cluster Games List.
+There are three tabs in the getReal3D launcher: Configuration, Status, and Cluster Games List.
 
 #### Status
 The status window should show green checkboxes for all 6 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
@@ -338,7 +338,7 @@ After all nodes are green you will be able to modify the Cluster Games List.
 Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
 * By default the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
 * The typically used configs will be listed at the top as '0 DEMO - ....'
-* As of Jan. 2020 the recommended configuration is 'CAVE2 3.6 (1 window/column) + Backwall'
+* As of Jan. 2020 the recommended configuration is 'DEMO - CAVE2 3.6 (1 window/column) + Backwall'
 
 Make sure the controller you want is selected before moving on to the Cluster Games List.
 

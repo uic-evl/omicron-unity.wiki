@@ -1,4 +1,4 @@
-> **Last revision:** 21 January 2020</p>
+> **Last revision:** 25 February 2020</p>
 
 **Latest Supported Unity Version:** 2019.2.11f1
 
@@ -281,6 +281,17 @@ All project files should be placed in the following location in the DATA drive (
 `D:/[Your name or Course/Team Number]/`
 
 You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number and team/group number (i.e. 'CS 426 Spring 2019/Team1')
+
+### Spatialized Audio
+By default, Unity projects output Stereo (2-channel) audio. CAVE2 is capable of spatialized audio using Unity's 7.1 surround output. To enable this in your project:
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/SurroundAudioSetting.png)
+
+1. From the Unity editor's main menu, select Edit/Project Settings
+2. Select Audio
+3. Click on 'Default Speaker Mode' and select '7.1 Surround'
+
+Additional details and troubleshooting are described in [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio).
 
 ### Adding the getReal3D Plugin
 The getReal3D plugin has to be installed before creating a build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:

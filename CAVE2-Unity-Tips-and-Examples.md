@@ -1,6 +1,6 @@
-> **Last revision:** 12 January 2020</p>
+> **Last revision:** 24 February 2020</p>
 
-**Unity Version:** 2017.4.10
+**Unity Version:** 2017.4.10 / 2019.2.11
 
 **getReal3D Version:** 3.6.0 / 4.0.1
 
@@ -10,6 +10,7 @@
 * [Customizing the Menu](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-menu)
 * [Collisions with Self](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#collisions-with-self)
 * [LoadScene](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#loadscene)
+* [Spatialized Audio](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio)
 * [Tracking System and Input](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
 * [Customizing the Camera](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-camera)
 
@@ -121,7 +122,40 @@ public class CAVE2LoadScene : MonoBehaviour {
     }
 }
 ```
+### Spatialized Audio
+CAVE2 and Unity supports up to 7.1 surround sound for any spatialized or 3D audio you may have in your scene. By default any Audio Source component's 'Spatial Blend' will be set to 2D. You will have to set this to 3D (or a value of 1) for full spatialization as shown below.
 
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/3D_Audio_Source.jpg)
+
+In addition to setting your Audio Sources, your will also need to set your Unity project's default speaker mode to '7.1 Surround:'
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/SurroundAudioSetting.png)
+
+1. From the Unity editor's main menu, select Edit/Project Settings
+2. Select Audio
+3. Click on 'Default Speaker Mode' and select '7.1 Surround'
+
+Your are now ready to build your project with spatialized audio support!
+
+#### CAVE2 Audio Troubleshooting
+A demo 7.1 surround project 'DEMO - Surround Sound Test' should be available on the main launcher to test the CAVE2 sound system. Follow the on screen instructions and you should hear the 3 audio sources from the front, back left, and back right speakers of CAVE2.
+
+If audio still seems to only be coming from the front speakers check the Windows audio settings:
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/WindowsSurroundSound.png)
+
+1. Right click on the Speaker icon in the lower right corner next to the clock
+2. Select 'Speaker Setup'
+3. Select '7.1'
+
+If only Stereo is available, make sure the proper Playback device is Set as Default Device.
+
+1. Right click on the Speaker icon in the lower right corner next to the clock
+2. Select 'Sounds'
+3. Click the 'Playback' tab
+4. As of February 2020, find the 'HDMI-DA' device
+5. Right click on that device and click 'Set as Default Device'
+6. You may have to restart your application if it is currently running
 
 ### Particle Systems
 Depending on what you're using a particle system for, you may or may not use a cluster view. For a fly-by starfield or dust storm the performance cost of syncing the particles may be too high.

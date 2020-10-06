@@ -1,8 +1,13 @@
-> **Last revision:** 25 February 2020</p>
+> **Last revision:** 6 October 2020</p>
 
-**Latest Supported Unity Version:** 2019.2.11f1
+**getReal3D Version:** 4.0.5
 
-**getReal3D Version:** 4.0.2
+**Currently Supported Unity Versions:**
+* 2019.2.11
+* 2018.4.14
+* 2018.4.0
+* 2018.2.6
+* 2017.4.10
 
 ## Contents
 * [Overview of CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#overview-of-cave2)
@@ -105,9 +110,12 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 2. Download a [release binary](https://github.com/arthurnishimoto/module-omicron/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
   * Place the module-omicron folder into Assets
 3. Remove some of the default Unity input key bindings (Edit/Project Settings/Input)
-  * Under Axes/Horizontal and Axis/Vertical:
-  * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
-  * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
+  * If using Unity 2018+, an Input Preset has been provided in module-omicron releases v3.7+.
+    * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2InputPreset.jpg)
+  * Manual configuration
+    * Under Axes/Horizontal and Axis/Vertical:
+    * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
+    * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
 4. Delete the main camera from the scene
 5. Add the CAVE2-Manager prefab (module-omicron/CAVE2/Prefabs/CAVE2-Manager.prefab) to the scene
 6. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/CAVE2/Prefabs/CAVE2-PlayerController.prefab)

@@ -99,7 +99,7 @@ By the end of this tutorial you should be able to:
 * Build a basic wand controller to have a virtual object appear where the wand is
 * Build and run your project in CAVE2
 
-As of January 21, 2020, Unity 2017.4.10f1 and 2019.2.11f1 are supported by getReal3D (v4.0.2) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
+As of January 21, 2020, Unity 2017.4.10f1 and 2019.2.11f1 are supported by getReal3D (v4.0.5) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 
 It is strongly recommended that you start developing on a supported version of Unity rather than downgrading to 2019.2.11. While in most cases you may only need to replace scripting function changes, a newer .scene file may not properly convert to an older version of Unity. For example scenes and prefabs in Unity 5.5 will not open at all in Unity 5.4.
 
@@ -325,7 +325,7 @@ The getReal3D plugin has to be installed before creating a build for CAVE2. In p
 
 3. From the Unity editor, go to Assets/Import Package/Custom Package
 4. Navigate to `D:/Unity Packages`
-5. Select the latest getReal3D plugin. As of Jan. 2020: 'getReal3D_Plugin_4.0.2.1367.unitypackage' 
+5. Select the latest getReal3D plugin. As of Feb. 2020: 'getReal3D_Plugin_4.0.5.1382.unitypackage' 
 
 Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
 
@@ -369,7 +369,7 @@ After all nodes are green you will be able to modify the Cluster Games List.
 #### Configuration
 Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
 * By default the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
-* The typically used configs will be listed at the top as '0 DEMO - ....'
+* The typically used configs will be listed at the top as 'DEMO - ....'
 * As of Jan. 2020 the recommended configuration is 'DEMO - CAVE2 3.6 (1 window/column) + Backwall'
 
 Make sure the controller you want is selected before moving on to the Cluster Games List.

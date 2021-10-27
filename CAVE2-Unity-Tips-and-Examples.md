@@ -11,7 +11,7 @@
 * [Collisions with Self](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#collisions-with-self)
 * [LoadScene](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#loadscene)
 * [Spatialized Audio](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio)
-* [Tracking System and Input](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
+* [Particle Systems](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
 * [Customizing the Camera](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-camera)
 
 ### Customizing the Menu
@@ -158,8 +158,10 @@ If only Stereo is available, make sure the proper Playback device is Set as Defa
 6. You may have to restart your application if it is currently running
 
 ### Particle Systems
-Depending on what you're using a particle system for, you may or may not use a cluster view. For a fly-by starfield or dust storm the performance cost of syncing the particles may be too high.
+#### Cluster Sync
+As each column in CAVE2 is a separate Unity instance, each instance will have a separate seed value for thing like Random or Particle Systems. In order to have the particles correctly animate across the cluster you need to uncheck 'Auto Random Seed'. You can also set the random seed value here or using ParticleSystem.randomSeed. Just remember if you want a different particle seed, you will have to make sure each instance has the same seed value. This can be accomplished using a CAVE2.SendMessage() in a script.
 
+#### Particle Size
 Also by default Unity's Particle System Renderer Max Particle Size is 0.5 (i.e. half the viewport). Considering a viewport is a single display in CAVE2, if you want a large particle cloud filling up the scene you will need to set this to a larger value like 20.
 
 ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/ParticleSystem.png)

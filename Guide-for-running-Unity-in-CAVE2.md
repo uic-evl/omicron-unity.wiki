@@ -1,4 +1,4 @@
-> **Last revision:** 12 February 2021</p>
+> **Last revision:** 13 January 2022</p>
 
 **getReal3D Version:** 4.0.5
 
@@ -230,16 +230,33 @@ This works great on with a keyboard or a gamepad on a single machine, but to run
 ```
 // From SimpleWalkController.cs (module-omicron/CAVE2/Scripts/Examples)
 
-int wandID = 1; // Wand 1
-
 void Update() {
-  float forward = CAVE2.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickUD) * 5;
-  float strafe = CAVE2.GetAxis(wandID, CAVE2.Axis.LeftAnalogStickLR) * 5;
+  float forward = CAVE2.GetAxis(CAVE2.Axis.LeftAnalogStickUD) * 5;
+  float strafe = CAVE2.GetAxis(CAVE2.Axis.LeftAnalogStickLR) * 5;
 
   transform.Translate( forward * Vector3.forward * Time.deltaTime );
   transform.Translate( strafe * Vector3.right * Time.deltaTime );
 
-  if( CAVE2.GetButtonDown(wandID, CAVE2.Button.Button3) )
+  if( CAVE2.GetButtonDown(CAVE2.Button.Button3) )
+  {
+    // Fire
+  }
+}
+```
+
+If you're working with multiple CAVE2 wand controllers, your can specify the wand ID after the Axis/Button parameter:
+```
+void Update() {
+	
+  int wandID = 1; // (Typically 1 or 2. Default = 1)
+  
+  float forward = CAVE2.GetAxis(CAVE2.Axis.LeftAnalogStickUD, wandID) * 5;
+  float strafe = CAVE2.GetAxis(CAVE2.Axis.LeftAnalogStickLR, wandID) * 5;
+
+  transform.Translate( forward * Vector3.forward * Time.deltaTime );
+  transform.Translate( strafe * Vector3.right * Time.deltaTime );
+
+  if( CAVE2.GetButtonDown(CAVE2.Button.Button3, wandID) )
   {
     // Fire
   }

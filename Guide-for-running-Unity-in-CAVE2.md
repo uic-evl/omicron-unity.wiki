@@ -107,8 +107,10 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 
 ## Configure a Unity project for use with the CAVE2 Simulator
 1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
+    * Project Template Error: [See Appendix D: Unity Hub 3.0.0 and Unity 2019.2.11](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-d-unity-hub-300-and-unity-2019211)
+  
 2. Download a [release binary](https://github.com/arthurnishimoto/module-omicron/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
-  * Place the module-omicron folder into Assets
+    * Place the module-omicron folder into Assets
 3. Install the Unity Multiplayer HLAPI from the Package Manager if necessary
     * If you see the following error messages after importing module-omicron:
       * error CS0246: The type or namespace name 'MessageBase' could not be found
@@ -116,17 +118,17 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
   	  * error CS0246: The type or namespace name 'NetworkMessageDelegate' could not be found
 	  * error CS0103: The name 'Channels' does not exist in the current context
     * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/HLAPIPackageManager.jpg)
-    1. From the Unity Editor, go to Window/Package Manager
-    2. Change the view from packages 'In Project' to 'All Packages' (may take a few seconds to load package list)
-    3. Scroll down and select Multiplayer HLAPI
-    4. Click Install
+	  1. From the Unity Editor, go to Window/Package Manager
+	  2. Change the view from packages 'In Project' to 'All Packages' (may take a few seconds to load package list)
+	  3. Scroll down and select Multiplayer HLAPI
+	  4. Click Install
 4. Remove some of the default Unity input key bindings (Edit/Project Settings/Input)
-  * If using Unity 2018+, an Input Preset has been provided in module-omicron releases v3.7+.
-    * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2InputPreset.jpg)
-  * Manual configuration
-    * Under Axes/Horizontal and Axis/Vertical:
-    * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
-    * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
+    * If using Unity 2018+, an Input Preset has been provided in module-omicron releases v3.7+.
+        * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/CAVE2InputPreset.jpg)
+      * Manual configuration
+        * Under Axes/Horizontal and Axis/Vertical:
+        * Set the Negative and Positive Buttons to blank as the CAVE2 simulator uses the arrow keys for the DPad
+        * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
 5. Delete the main camera from the scene
 6. Add the CAVE2-Manager prefab (module-omicron/CAVE2/Prefabs/CAVE2-Manager.prefab) to the scene
 7. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/CAVE2/Prefabs/CAVE2-PlayerController.prefab)
@@ -519,3 +521,30 @@ CAVE2 is typically running in Linux. Before you can run your Unity application, 
 ### getReal3D Launcher
 
 ![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
+
+## Appendix D: Unity Hub 3.0.0 and Unity 2019.2.11
+Following the release of Unity Hub 3.0.0 in January 2022,  project templates in some versions of Unity no longer work and will throw an error when creating a new project:
+* Failed to resolve project template: [com.unity.template.3d] is not a valid project template.
+
+The current workaround as of Jaunary 13, 2022 is to create a project using the 2D project template and re-adjust the scene view to use 3D mode:
+
+![](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/AppendixD_1.png)
+1. Create a New Project from Unity Hub
+
+![](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/AppendixD_2.png)
+
+2. Change Editor Version
+
+3. Select '2019.2.11f1' from the dropdown menu
+
+4. Select '2D Template'
+
+5. Give a unique name to your project (Probably including course number and team/group number)
+
+6. Create project
+
+7. Click Continue if given a 'Non-Matching Editor' message
+
+![](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/AppendixD_4.png)
+
+8. Un-select '2D' from the Scene view menu

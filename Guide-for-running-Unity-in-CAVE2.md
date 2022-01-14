@@ -548,3 +548,15 @@ The current workaround as of Jaunary 13, 2022 is to create a project using the 2
 ![](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/AppendixD_4.png)
 
 8. Un-select '2D' from the Scene view menu
+
+9. From GameObject/Light add a 'Directional Light' to the scene
+
+
+![](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/AppendixD_5.png)
+
+10. Change the 'Main Camera' Projection from 'Orthographic' to 'Perspective'
+
+![](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/AppendixD_6.png)
+
+11. On the Lighting tab (Window/Rendering/Light Settings) set the 'Skybox Material' to 'Default-Skybox'
+

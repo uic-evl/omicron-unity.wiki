@@ -107,7 +107,7 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
     * Project Template Error: [See Appendix D: Unity Hub 3.0.0 and Unity 2019.2.11](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-d-unity-hub-300-and-unity-2019211)
   
-2. Download a [release binary](https://github.com/arthurnishimoto/module-omicron/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
+2. Download a [release binary](https://github.com/arthurnishimoto/omicron-unity/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
     * Place the module-omicron folder into Assets
 3. Install the Unity Multiplayer HLAPI from the Package Manager if necessary
     * If you see the following error messages after importing module-omicron:

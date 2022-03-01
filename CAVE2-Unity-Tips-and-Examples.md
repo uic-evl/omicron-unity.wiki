@@ -12,7 +12,7 @@
 * [LoadScene](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#loadscene)
 * [Spatialized Audio](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio)
 * [Particle Systems](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
-* [Cluster Sync Using SendMessage/BroadcastMessage](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples/_edit#cluster-sync-using-sendmessagebroadcast-message)
+* [Cluster Sync Using SendMessage/BroadcastMessage](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples/#cluster-sync-using-sendmessagebroadcast-message)
 * [Customizing the Camera](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-camera)
 
 ### Customizing the Menu

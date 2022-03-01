@@ -1,8 +1,8 @@
-> **Last revision:** 24 February 2020</p>
+> **Last revision:** 1 March 2022</p>
 
 **Unity Version:** 2017.4.10 / 2019.2.11
 
-**getReal3D Version:** 3.6.0 / 4.0.1
+**getReal3D Version:** 4.0.5
 
 # CAVE2 Unity Tips and Specific Examples
 
@@ -12,6 +12,7 @@
 * [LoadScene](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#loadscene)
 * [Spatialized Audio](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio)
 * [Particle Systems](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#particle-systems)
+* [Cluster Sync Using SendMessage/BroadcastMessage](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples/_edit#cluster-sync-using-sendmessagebroadcast-message)
 * [Customizing the Camera](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#customizing-the-camera)
 
 ### Customizing the Menu
@@ -193,6 +194,59 @@ You would then control the culling mask using the following call from another sc
         if( currentLocationType == LocationType.Exterior )
             GameObject.FindGameObjectWithTag("CameraController").BroadcastMessage("SetCameraCullingMask", layerMask);
     }
+
+#### Cluster Sync Using SendMessage/Broadcast Message
+In some cases, you may want the head node to do trigger a certain action and make sure that it triggers on all display node instances. While most of the common cases are done behind the scenes (menus, button presses). Similar to how Unity sends messages to other GameObjects using [GameObject.BroadcastMessage](https://docs.unity3d.com/ScriptReference/GameObject.BroadcastMessage.html) or [GameObject.SendMessage](https://docs.unity3d.com/ScriptReference/GameObject.SendMessage.html), you can send messages from a GameObject on the head node to the same GameObject on all display nodes - assuming the gameobject has a unique name.
+
+Just for quick review:
+* GameObject.BroadcastMessage("Function Name", paramater) will call the function called "Function Name" on any script on that GameObject or any of its children.
+* GameObject.SendMessage("Function Name", paramater) will call the function called "Function Name" on any script on ONLY that GameObject.
+
+Similarly to send a message across the cluster:
+* CAVE2.BroadcastMessage("gameObject name", "Function Name", paramater) will call the function called "Function Name" on any script on a GameObject named "gameObject name" or any of its children.
+* CAVE2.SendMessage("gameObject name", "Function Name", paramater) will call the function called "Function Name" on any script on ONLY on a GameObject named "gameObject name".
+
+Unlike Unity's SendMessage (or BroadcastMessage), CAVE2.SendMessage supports multiple parameters. You can think of these as Remote Procedure Call (RPC) commands.
+
+For example if you wanted the head node to calculate three numbers and send them to each display node:
+```
+void SendNumbers(float a, float b, float c)
+{
+   // Remember that the name of the function you're calling 'ReceiveNumbers' is
+   // different from the name of the function that sends the call 'SendNumbers'
+   // Otherwise this will cause an infinite loop!
+   CAVE2.SendMessage(gameObject.name, "ReceiveNumbers", a, b, c);
+}
+
+void ReceiveNumbers(object[] values)
+{
+   // For multiple parameters you must use an object array and cast back to desired type
+   float a = (float)values[0];
+   float b = (float)values[1];
+   float c = (float)values[2];
+}
+
+// If you only have one or zero parameters, you don't use an object array:
+void SendNumber(float a)
+{
+   CAVE2.SendMessage(gameObject.name, "ReceiveNumber", a);
+}
+
+void ReceiveNumber(float a)
+{
+
+}
+
+void TriggerSomething()
+{
+   CAVE2.SendMessage(gameObject.name, "TriggerSomethingOnCluster");
+}
+
+void TriggerSomethingOnCluster()
+{
+
+}
+```
 
 #### Depth Levels and Clipping Planes
 Some applications may require multiple depth layers on their cameras to deal with z-fighting or viewing a very large scene. For example a space scene where there's a space ship 10 meters from the camera and a full scale planet 100,000,000 meters in the background.

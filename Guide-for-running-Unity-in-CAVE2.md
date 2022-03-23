@@ -15,8 +15,8 @@
 * [CAVE2 Unity Quick Start Guide](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#cave2-quick-start-guide)
   * [Configure a Unity project for use with the CAVE2 Simulator](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#configure-a-unity-project-for-use-with-the-cave2-simulator)
   * [CAVE2 Player Controller Prefab](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#cave2-player-controller)
-* [Building on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#building-on-cave2)
-* [Running on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#running-on-cave2)
+  * [Building on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#building-on-cave2)
+  * [Running on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#running-on-cave2)
 * [Appendix A: Creating a CAVE2 Player Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#create-a-cave2-player-controller)
   * [CAVE2 Camera Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#create-a-cave2-camera-controller)
   * [Simple Head Tracking](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#build-a-simple-head-tracked-player-controller-for-cave2)
@@ -90,12 +90,15 @@ A full list of input mappings is available under [Basic Interaction](https://git
   
 Getting your application to display in CAVE2 is relatively easy. Adding basic navigation controls require some code modifications or use of the provided prefabs. The more complex interactions in your project, the more potential synchronization issues that may occur.
 
-By the end of this tutorial you should be able to:
+The general steps of this guide:
 * Configure a Unity project for use with the CAVE2 Simulator
 * Add the CAVE2Manager prefab
 * Add the CAVE2PlayerController prefab
    * Note this replaces any existing Player Controllers your scene might be using
-* Build and run your project in CAVE2
+* Prepare your project to build
+   * Enabling Spatialized Audio to use CAVE2's 7.1 surround sound output from Unity
+   * Adding the getReal3D Plugin and configuring to build to CAVE2
+* Building an executable, adding to the getReal3D Launcher, and starting your project in CAVE2!
 
 As of January 21, 2020, Unity 2017.4.10f1 and 2019.2.11f1 are supported by getReal3D (v4.0.5) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
 

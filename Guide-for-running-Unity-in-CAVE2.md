@@ -1,4 +1,4 @@
-> **Last revision:** 13 January 2022</p>
+> **Last revision:** 22 March 2022</p>
 
 **getReal3D Version:** 4.0.5
 
@@ -85,16 +85,15 @@ A full list of input mappings is available under [Basic Interaction](https://git
 * In more complex situations, you may need to use RPC calls to calculate a result on the master node and send that result to the display nodes instead of the display nodes calculating their own result and potentially behaving differently across displays.
   * These will be described in detail later.
 
-# CAVE2 Unity Tutorial
+# CAVE2 Quick Start Guide
   
 Getting your application to display in CAVE2 is relatively easy. Adding basic navigation controls require some code modifications or use of the provided prefabs. The more complex interactions in your project, the more potential synchronization issues that may occur.
 
 By the end of this tutorial you should be able to:
 * Configure a Unity project for use with the CAVE2 Simulator
-* Build a CAVE2 supported camera setup
-* Build a simple head-tracked player controller for CAVE2
-* Add basic movement to the player controller using the CAVE2 simulator
-* Build a basic wand controller to have a virtual object appear where the wand is
+* Add the CAVE2Manager prefab
+* Add the CAVE2PlayerController prefab
+   * Note this replaces any existing Player Controllers your scene might be using
 * Build and run your project in CAVE2
 
 As of January 21, 2020, Unity 2017.4.10f1 and 2019.2.11f1 are supported by getReal3D (v4.0.5) and tested for use in CAVE2. Older versions of Unity are available at https://unity3d.com/get-unity/download/archive.
@@ -105,7 +104,7 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 
 ## Configure a Unity project for use with the CAVE2 Simulator
 1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
-    * Project Template Error: [See Appendix D: Unity Hub 3.0.0 and Unity 2019.2.11](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-d-unity-hub-300-and-unity-2019211)
+    * Project Template Error: [See Appendix E: Unity Hub 3.0.0 and Unity 2019.2.11](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-e-unity-hub-300-and-unity-2019211)
   
 2. Download a [release binary](https://github.com/arthurnishimoto/omicron-unity/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
     * Place the module-omicron folder into Assets
@@ -129,14 +128,145 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
         * ![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/DefaultUnityInputManager.jpg)
 5. Delete the main camera from the scene
 6. Add the CAVE2-Manager prefab (module-omicron/CAVE2/Prefabs/CAVE2-Manager.prefab) to the scene
-7. Create a CAVE2 Player controller as described below or use the prefab provided (module-omicron/CAVE2/Prefabs/CAVE2-PlayerController.prefab)
+7. Add the provided CAVE2 Player controller prefab (module-omicron/CAVE2/Prefabs/CAVE2-PlayerController.prefab)
+    * If you would like an in-depth tutorial to understand how the CAVE2 Player Controller is designed and operates see [Appendix B: Create a CAVE2 Player Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-b-create-a-cave2-camera-controller)
 
-## Create a CAVE2 Player Controller
+## CAVE2 Player Controller
+We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro or platform dependent functions until building on CAVE2.
+
+![CAVE2PlayerController](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2PlayerController.jpg)
+
+The CAVE2 Player Controller also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
+
+![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenSimulator.jpg)
+
+One of the child objects of the CAVE2 Player Controller is the CAVE2ScreenMask. Clicking on this in the Hierarchy and looking at the inspector will show the CAVE2 Screen Mask Renderer script. This controls how the screen mask, representing the area of the scene not visible on the CAVE2 displays. There are 3 options for rendering in the editor:
+* None - completely hides the overlay
+* Background - shows the screen frame, but objects inside the CAVE2 space are still visible (default)
+* Overlay - hides any objects not visible in CAVE2.
+
+![CAVE2ScreenMask](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenMask.jpg)
+CAVE2 Screen Mask (Left to Right): None, Background, Overlay
+
+
+## Building on CAVE2
+Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
+
+All project files should be placed in the following location in the DATA drive (D:):
+`D:/[Your name or Course/Team Number]/`
+
+You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number and team/group number (i.e. 'CS 426 Spring 2019/Team1')
+
+### Spatialized Audio
+By default, Unity projects output Stereo (2-channel) audio. CAVE2 is capable of spatialized audio using Unity's 7.1 surround output. To enable this in your project:
+
+![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/SurroundAudioSetting.png)
+
+1. From the Unity editor's main menu, select Edit/Project Settings
+2. Select Audio
+3. Click on 'Default Speaker Mode' and select '7.1 Surround'
+
+Additional details and troubleshooting are described in [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio).
+
+### Adding the getReal3D Plugin
+The getReal3D plugin has to be installed before creating a build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
+
+![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/DEFINE_getReal3D.jpg)
+
+1. From the Unity editor, go to Omicron/Configure for CAVE2 Build
+  * Technical note: This essentially sets 'USING_GETREAL3D as a Scripting Define Symbol under File/Build Settings/Player Settings/PC, Mac & Linux Standalone/Other Settings
+2. You should now see some Errors related to 'getReal3D' not being found.
+
+![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CustomPackage.jpg)
+
+3. From the Unity editor, go to Assets/Import Package/Custom Package
+4. Navigate to `D:/Unity Packages`
+5. Select the latest getReal3D plugin. As of Feb. 2020: 'getReal3D_Plugin_4.0.5.1382.unitypackage' 
+
+Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
+
+At this point those 'getReal3D not found' errors should be gone. You may have some warnings, but that is normal.
+
+You are now ready to build!
+
+### Building
+Building the executable for CAVE2 is no different than any other Desktop build.
+
+**Unity 2018 and later**
+
+Versions of Unity after 2017 changed the way Unity builds binaries, instead of specifying the application/exe name on build, the user is now prompted for a destination folder and the exe name is determined by the 'Product Name' found in Build Settings/Player Settings. This is the name that will appear in the getReal3D launcher game list so be sure to make this a unique name.
+
+![Unity Project Name](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/UnityBuild.jpg)
+
+1. From the Unity editor, go to File/Build Settings
+2. Select Player Settings
+3. Set the name of your exe/project in 'Product Name'
+4. Select Build
+5. Save your build in the following location `D:/Unity Binaries/[Name/CourseNumber]`
+ * This is also linked to Favorites on the left toolbar of the Windows Explorer window
+ * As before, create a directory with your name or if part of a class [class number]/[Team name]
+ 
+## Running on CAVE2
+After your executable is built, open up the getReal3D 4.x Launcher (1). This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (2) or open the shortcut on the desktop or in Start by pressing the Windows key (3).
+
+Also make sure trackD is running (4). If you find head tracking isn't working, it may not be running. In this case open the Start shortcut for trackD (5).
+
+![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
+
+There are three tabs in the getReal3D launcher: Configuration, Status, and Cluster Games List.
+
+#### Status
+The status window should show green checkboxes for all 6 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Status.jpg)
+
+After all nodes are green you will be able to modify the Cluster Games List.
+
+#### Configuration
+Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
+* By default the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
+* The typically used configs will be listed at the top as 'DEMO - ....'
+* As of Jan. 2020 the recommended configuration is 'DEMO - CAVE2 3.6 (1 window/column) + Backwall'
+
+Make sure the controller you want is selected before moving on to the Cluster Games List.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Config.jpg)
+
+#### Cluster Games List
+This windows lists all the currently loaded games on the CAVE2 cluster. A green thumbs up denotes that the game is up to date and synchronized on the cluster. Red thumbs down shows that the version of the plugin on that game is either out of date or not current across the cluster.
+
+![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-GameList.jpg)
+
+To add you game to the list:
+
+1. Click on the blue plus at the bottom of the launcher and select your game in the explorer window.
+  * Depending on the size of your application this will take a several seconds to a few minutes to load and copy the game across the cluster.
+
+2. Once the game is loaded, you game should be listed with a green thumbs up and the Launch button in the lower left should be active
+3. Click launch to start your game in CAVE2!
+
+## Specific Examples
+See [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples) for useful tips for working with getReal3D / Unity on the CAVE2 cluster. Covers topics like correcting particle rendering, custom menus, loading different scenes, and other special cases that have come up over the years.
+
+## Appendix A: Omicron-Unity package
+### OmicronManager and CAVE2Manager
+
+The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs). The current Omicron-Unity package can handle the following Omicron inputs:
+
+* Mocap
+* Wand/Controller
+* Kinect
+
+The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
+
+![InputManager](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InputManager.jpg)
+
+Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
+
+
+## Appendix B: Create a CAVE2 Camera Controller
 The purpose of this exercise is to get you familiar with the various components of the CAVE2-Unity interface: How the camera works, how to map CAVE2 input controls, and how to map tracked objects to virtual objects.
 
-If you are more interested in quickly dropping a player controller and building to CAVE2, you can skip this section and instead use the provided CAVE2-PlayerController prefab instead.
-
-### Create a CAVE2 Camera Controller
 To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
 
 1. Create a new scene
@@ -292,139 +422,8 @@ A scene with the wand prefab which will let you point and drag the cubes can be 
 
 * For this scene, we modified the camera near clipping plane to 0.1 (from 0.3) to allow the wand (or any object) to be viewable from the camera if it is 0.1 meters from the camera or farther. A part of the wand prefab would be clipped at with the default at 0.3 meters.
 
-## CAVE2 Player Controller
-We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro or platform dependent functions until building on CAVE2.
 
-![CAVE2PlayerController](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2PlayerController.jpg)
-
-The CAVE2 Player Controller also includes the CAVE2 screen geometry, allowing users to preview what parts of the scene will be viewable on the CAVE2 system.
-
-![CAVE2ScreenSimulator](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenSimulator.jpg)
-
-One of the child objects of the CAVE2 Player Controller is the CAVE2ScreenMask. Clicking on this in the Hierarchy and looking at the inspector will show the CAVE2 Screen Mask Renderer script. This controls how the screen mask, representing the area of the scene not visible on the CAVE2 displays. There are 3 options for rendering in the editor:
-* None - completely hides the overlay
-* Background - shows the screen frame, but objects inside the CAVE2 space are still visible (default)
-* Overlay - hides any objects not visible in CAVE2.
-
-![CAVE2ScreenMask](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2ScreenMask.jpg)
-CAVE2 Screen Mask (Left to Right): None, Background, Overlay
-
-
-## Building on CAVE2
-Once you're ready to build your project on CAVE2 you have to copy your project to the CAVE2 master node.
-
-All project files should be placed in the following location in the DATA drive (D:):
-`D:/[Your name or Course/Team Number]/`
-
-You should add your project into a subfolder of that directory with your name. Students in a class using CAVE2 should add their projects into the directory with their course number and team/group number (i.e. 'CS 426 Spring 2019/Team1')
-
-### Spatialized Audio
-By default, Unity projects output Stereo (2-channel) audio. CAVE2 is capable of spatialized audio using Unity's 7.1 surround output. To enable this in your project:
-
-![](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/SurroundAudioSetting.png)
-
-1. From the Unity editor's main menu, select Edit/Project Settings
-2. Select Audio
-3. Click on 'Default Speaker Mode' and select '7.1 Surround'
-
-Additional details and troubleshooting are described in [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples#spatialized-audio).
-
-### Adding the getReal3D Plugin
-The getReal3D plugin has to be installed before creating a build for CAVE2. In preparing for this you must enable the USING_GETREAL3D define flags present in the omicron-unity code. This is accomplished through the following steps:
-
-![Setting the DEFINE Symbols](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/DEFINE_getReal3D.jpg)
-
-1. From the Unity editor, go to Omicron/Configure for CAVE2 Build
-  * Technical note: This essentially sets 'USING_GETREAL3D as a Scripting Define Symbol under File/Build Settings/Player Settings/PC, Mac & Linux Standalone/Other Settings
-2. You should now see some Errors related to 'getReal3D' not being found.
-
-![Adding the getReal3D unitypackage](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CustomPackage.jpg)
-
-3. From the Unity editor, go to Assets/Import Package/Custom Package
-4. Navigate to `D:/Unity Packages`
-5. Select the latest getReal3D plugin. As of Feb. 2020: 'getReal3D_Plugin_4.0.5.1382.unitypackage' 
-
-Warning: If you already have a Standard Assets folder with Character Controllers, getReal3D contains its own CharacterMotor.js (under Standard Assets/Character Controllers/Sources/Scripts) so if you made modifications to that script, be sure you have a backup and uncheck that file from the import.
-
-At this point those 'getReal3D not found' errors should be gone. You may have some warnings, but that is normal.
-
-You are now ready to build!
-
-### Building
-Building the executable for CAVE2 is no different than any other Desktop build.
-
-**Unity 2018 and later**
-
-Versions of Unity after 2017 changed the way Unity builds binaries, instead of specifying the application/exe name on build, the user is now prompted for a destination folder and the exe name is determined by the 'Product Name' found in Build Settings/Player Settings. This is the name that will appear in the getReal3D launcher game list so be sure to make this a unique name.
-
-![Unity Project Name](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/UnityBuild.jpg)
-
-1. From the Unity editor, go to File/Build Settings
-2. Select Player Settings
-3. Set the name of your exe/project in 'Product Name'
-4. Select Build
-5. Save your build in the following location `D:/Unity Binaries/[Name/CourseNumber]`
- * This is also linked to Favorites on the left toolbar of the Windows Explorer window
- * As before, create a directory with your name or if part of a class [class number]/[Team name]
- 
-## Running on CAVE2
-After your executable is built, open up the getReal3D 4.x Launcher (1). This is usually always open on the desktop, but if not check the task bar of the getReal3D icon (2) or open the shortcut on the desktop or in Start by pressing the Windows key (3).
-
-Also make sure trackD is running (4). If you find head tracking isn't working, it may not be running. In this case open the Start shortcut for trackD (5).
-
-![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
-
-There are three tabs in the getReal3D launcher: Configuration, Status, and Cluster Games List.
-
-#### Status
-The status window should show green checkboxes for all 6 nodes. If all of the screens are showing the Windows desktop in the CAVE and some checkboxes are red, wait a minute for the network to reinitialize. Closing and restarting the Launcher may help the status window refresh.
-
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Status.jpg)
-
-After all nodes are green you will be able to modify the Cluster Games List.
-
-#### Configuration
-Before running your application, make sure the correct configuration file is loaded. In general there are three different config files that could be used - all dealing with which mocap marker is used as the primary controller.
-* By default the PS3 Navigation Wand is used in CAVE2, but the tracked Xbox360 or PS3 SixAxis controller are also options.
-* The typically used configs will be listed at the top as 'DEMO - ....'
-* As of Jan. 2020 the recommended configuration is 'DEMO - CAVE2 3.6 (1 window/column) + Backwall'
-
-Make sure the controller you want is selected before moving on to the Cluster Games List.
-
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-Config.jpg)
-
-#### Cluster Games List
-This windows lists all the currently loaded games on the CAVE2 cluster. A green thumbs up denotes that the game is up to date and synchronized on the cluster. Red thumbs down shows that the version of the plugin on that game is either out of date or not current across the cluster.
-
-![getReal3D Launcher](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/getReal3DLauncher-GameList.jpg)
-
-To add you game to the list:
-
-1. Click on the blue plus at the bottom of the launcher and select your game in the explorer window.
-  * Depending on the size of your application this will take a several seconds to a few minutes to load and copy the game across the cluster.
-
-2. Once the game is loaded, you game should be listed with a green thumbs up and the Launch button in the lower left should be active
-3. Click launch to start your game in CAVE2!
-
-## Specific Examples
-See [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples) for useful tips for working with getReal3D / Unity on the CAVE2 cluster. Covers topics like correcting particle rendering, custom menus, loading different scenes, and other special cases that have come up over the years.
-
-## Appendix A: Omicron-Unity package
-### OmicronManager and CAVE2Manager
-
-The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs). The current Omicron-Unity package can handle the following Omicron inputs:
-
-* Mocap
-* Wand/Controller
-* Kinect
-
-The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
-
-![InputManager](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InputManager.jpg)
-
-Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
-
-## Appendix B: Synchronizing Unity Components (getReal3D v2.x)
+## Appendix C: Synchronizing Unity Components (getReal3D v2.x)
 CAVE2 is essentially running 37 different instances of Unity. A major function of getReal3D is synchronizing anything in the game that could potentially behave differently between machines. This includes user inputs, objects that move, anything that uses a random function, physics collision detection, and particle systems.
 
 getReal3D provides synchronization through two methods using the ClusterView script: Serialization and Remote Procedure Calls (RPC).
@@ -500,7 +499,7 @@ RPC allow the following types to be passed as parameters:
 * Unity types: Vector2, Vector3, Quaternion, Color, Color32
 * getReal3D types: ClusterView
 
-## Appendix C: CAVE2 prior to 2019
+## Appendix D: CAVE2 prior to 2019
 ### Switching the CAVE2 Cluster to Windows
 
 CAVE2 is typically running in Linux. Before you can run your Unity application, you will have to switch the inputs on the displays to Windows. This is done by the iPad interface on the left of the CAVE2 entrance.
@@ -520,7 +519,7 @@ CAVE2 is typically running in Linux. Before you can run your Unity application, 
 
 ![CAVE2 Master Desktop](https://raw.githubusercontent.com/wiki/uic-evl/omicron-unity/images/CAVE2_MasterDesktop.jpg)
 
-## Appendix D: Unity Hub 3.0.0 and Unity 2019.2.11
+## Appendix E: Unity Hub 3.0.0 and Unity 2019.2.11
 Following the release of Unity Hub 3.0.0 in January 2022,  project templates in some versions of Unity no longer work and will throw an error when creating a new project:
 * Failed to resolve project template: [com.unity.template.3d] is not a valid project template.
 

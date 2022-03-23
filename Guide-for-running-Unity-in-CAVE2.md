@@ -12,16 +12,17 @@
 ## Contents
 * [Overview of CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#overview-of-cave2)
 * [Tracking System and Input](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#tracking-system-and-input-devices)
-* [CAVE2 Unity Tutorial](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#cave2-unity-tutorial)
+* [CAVE2 Unity Quick Start Guide](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#cave2-quick-start-guide)
   * [Configure a Unity project for use with the CAVE2 Simulator](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#configure-a-unity-project-for-use-with-the-cave2-simulator)
-  * [Creating a CAVE2 Player Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#create-a-cave2-player-controller)
+  * [CAVE2 Player Controller Prefab](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#cave2-player-controller)
+* [Building on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#building-on-cave2)
+* [Running on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#running-on-cave2)
+* [Appendix A: Creating a CAVE2 Player Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#create-a-cave2-player-controller)
   * [CAVE2 Camera Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#create-a-cave2-camera-controller)
   * [Simple Head Tracking](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#build-a-simple-head-tracked-player-controller-for-cave2)
   * [Basic Movement](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#add-basic-movement-to-the-player-controller-using-the-cave2-simulator)
   * [Virtual Wand](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#add-a-basic-wand-controller-to-have-a-virtual-object-appear-where-the-wand-is)
-* [CAVE2 Player Controller Prefab](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#cave2-player-controller)
-* [Building on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#building-on-cave2)
-* [Running on CAVE2](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#running-on-cave2)
+
 
 ## Introduction
 The purpose of this guide is to provide an overview of using the Unity3D game engine on the CAVE2(TM) Hybrid-Reality Environment. This guide will provide step-by-step instructions for building a simple Unity3D environment on a desktop/laptop development machine for deployment on a CAVE2(TM) system using the Omicron-Unity package.
@@ -129,7 +130,7 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 5. Delete the main camera from the scene
 6. Add the CAVE2-Manager prefab (module-omicron/CAVE2/Prefabs/CAVE2-Manager.prefab) to the scene
 7. Add the provided CAVE2 Player controller prefab (module-omicron/CAVE2/Prefabs/CAVE2-PlayerController.prefab)
-    * If you would like an in-depth tutorial to understand how the CAVE2 Player Controller is designed and operates see [Appendix B: Create a CAVE2 Player Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-b-create-a-cave2-camera-controller)
+    * If you would like an in-depth tutorial to understand how the CAVE2 Player Controller is designed and operates see [Appendix A: Create a CAVE2 Player Controller](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-a-create-a-cave2-camera-controller)
 
 ## CAVE2 Player Controller
 We've developed our own player controller with similar functionality to the getRealPlayerController. This was done so we could more easily integrate custom interactions with our player controller as well as provide some useful tools for CAVE2 development that does not require Unity Pro or platform dependent functions until building on CAVE2.
@@ -248,23 +249,8 @@ To add you game to the list:
 ## Specific Examples
 See [CAVE2 Unity Tips and Examples](https://github.com/arthurnishimoto/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples) for useful tips for working with getReal3D / Unity on the CAVE2 cluster. Covers topics like correcting particle rendering, custom menus, loading different scenes, and other special cases that have come up over the years.
 
-## Appendix A: Omicron-Unity package
-### OmicronManager and CAVE2Manager
 
-The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs). The current Omicron-Unity package can handle the following Omicron inputs:
-
-* Mocap
-* Wand/Controller
-* Kinect
-
-The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
-
-![InputManager](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InputManager.jpg)
-
-Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
-
-
-## Appendix B: Create a CAVE2 Camera Controller
+## Appendix A: Create a CAVE2 Camera Controller
 The purpose of this exercise is to get you familiar with the various components of the CAVE2-Unity interface: How the camera works, how to map CAVE2 input controls, and how to map tracked objects to virtual objects.
 
 To setup a Unity application to display correctly in CAVE2, you will need to configure your camera setup:
@@ -421,6 +407,22 @@ The convenient part of this setup is that attaching an object as a child of Navi
 A scene with the wand prefab which will let you point and drag the cubes can be found under (module-omicron/CAVE2/Tutorial/CAVE2 Tutorial 3A - Simple Walk Controller (Wand prefab).scene)
 
 * For this scene, we modified the camera near clipping plane to 0.1 (from 0.3) to allow the wand (or any object) to be viewable from the camera if it is 0.1 meters from the camera or farther. A part of the wand prefab would be clipped at with the default at 0.3 meters.
+
+
+## Appendix B: Omicron-Unity package
+### OmicronManager and CAVE2Manager
+
+The OmicronManager script handles connection with an [Omicron](https://github.com/uic-evl/omicron) input server, parses events and then broadcast those events to registered Omicron clients (OmicronEventClient.cs). The current Omicron-Unity package can handle the following Omicron inputs:
+
+* Mocap
+* Wand/Controller
+* Kinect
+
+The Omicron Manager also works with the CAVE2Manager to help simplify event handling for head and wand inputs. The CAVE2Manager also provides some basic keyboard emulation of tracking and wand inputs for development systems.
+
+![InputManager](https://raw.githubusercontent.com/wiki/arthurnishimoto/omicron-unity/images/InputManager.jpg)
+
+Both OmicronManager and CAVE2Manager are packaged into the CAVE2-InputManager prefab for easy integration into a CAVE2 Unity project. Other than toggling CAVE2 simulator mode no other setup is required when using this prefab.
 
 
 ## Appendix C: Synchronizing Unity Components (getReal3D v2.x)

@@ -1,4 +1,4 @@
-> **Last revision:** 22 March 2022</p>
+> **Last revision:** 30 August 2022</p>
 
 **getReal3D Version:** 4.0.5
 
@@ -109,6 +109,11 @@ The following tutorial can be downloaded from Omicron-Unity GitHub repository wh
 ## Configure a Unity project for use with the CAVE2 Simulator
 1. Create new project or open existing one. If you downloaded the full omicron-unity example project, skip to step 3
     * Project Template Error: [See Appendix E: Unity Hub 3.0.0 and Unity 2019.2.11](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-CAVE2#appendix-e-unity-hub-300-and-unity-2019211)
+    * UPDATE August 2022: Alternate workaround - After getting the 'Failed to resolve project template' error:
+      * Click Quit, go to the project folder
+      * Create a new folder 'Assets'
+      * Go back to Unity Hub and open that project
+      * Click 'Continue' on the 'Opening Project in Non-Matching Editor Installation' window that opened.
   
 2. Download a [release binary](https://github.com/arthurnishimoto/omicron-unity/releases) or git clone of module-omicron from https://github.com/arthurnishimoto/module-omicron
     * Place the module-omicron folder into Assets

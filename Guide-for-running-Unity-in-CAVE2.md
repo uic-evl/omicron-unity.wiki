@@ -4,9 +4,6 @@
 
 **Currently Supported Unity Versions:**
 * 2019.2.11 (Recommended)
-* 2018.4.14
-* 2018.4.0
-* 2018.2.6
 * 2017.4.10
 
 ## Contents

@@ -4,17 +4,17 @@
 * 2022.2.20f1
 
 ## Introduction
-The purpose of this guide is to provide an overview of using the Unity3D game engine on Continuum display wall systems (both the main and the 3D walls) using the more recent version of Unity3D (CAVE2 support may follow).
+The purpose of this guide is to provide an overview of using the Unity3D game engine on the Continuum display wall systems (both the main and the 3D walls) at the Electronic Visualization Laboratory (EVL) at the University of Illinois Chicago (UIC) using more recent version of Unity3D (CAVE2 support may follow).
 
 **Note:** This currently uses an [experimental branch](https://github.com/uic-evl/omicron-unity/tree/Unity-2022) of module-omicron while the master branch maintains support for the CAVE2(TM) Hybrid-Reality Environment under Unity 2019.2.11 and GetReal3D 4.0.5 (as of July 2023).
 
 The overall goal of this branch is to simply the configuration needed to run a 3D stereoscopic and motion tracked application on the Continuum 3D wall. 
 
 # Quick Start Guide
-In general, the setup is designed to be as simple as dropping the required prefabs and player controllers into any Unity project, set the proper configuration file, and build the standalone application. Once built as a standalone, the core settings are still configurable given the configuration files.
+In general, the setup is designed to be as simple as dropping the required prefabs and player controllers into any Unity project, set the proper configuration file, and build the standalone application. Once built as a standalone, the core settings are still configurable given the configuration files or the in-game Alt-F11 debug menu.
 
 ## New Unity Project
-1. Create a new project (tested using Unity Unity 2022.2.20f1)
+1. Create a new project (tested using Unity 2022.2.20f1)
     * Using 3D Core Template
 
 2. Unity Editor:

@@ -8,6 +8,7 @@ A example project for developing Unity3D applications for virtual reality enviro
 
 [CAVE2 Unity Tips and Examples](https://github.com/uic-evl/omicron-unity/wiki/CAVE2-Unity-Tips-and-Examples)
 
+[Guide for Running Unity in Continuum](https://github.com/uic-evl/omicron-unity/wiki/Guide-for-running-Unity-in-Continuum)
 
 ## Installation
 

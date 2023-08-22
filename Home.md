@@ -1,5 +1,5 @@
 # omicron-unity CAVE2 Simulator
-A example project for developing Unity3D applications for virtual reality environments such as the Electronic Visualization Laboratory's CAVE2(TM). This package and its associated submodule (https://github.com/arthurnishimoto/module-omicron) work as a wrapper around the CAVE2 API so that the CAVE2 environment can be simulated in Unity3D using stock Unity assets (no editor platform dependencies, professional licenses needed).
+An example project for developing Unity3D applications for virtual reality environments such as the Electronic Visualization Laboratory's CAVE2(TM). This package and its associated submodule (https://github.com/arthurnishimoto/module-omicron) work as a wrapper around the CAVE2 API so that the CAVE2 environment can be simulated in Unity3D using stock Unity assets (no editor platform dependencies, professional licenses needed).
 
 
 **Documentation:**
@@ -18,6 +18,6 @@ If you are cloning using Git, remember to remember to use the recursive flag:
 
 `git clone --recursive https://github.com/uic-evl/omicron-unity.git`
 
-Alternatively when available, you can use one of the zipped release files.
+Alternatively, you can use one of the [release builds](https://github.com/uic-evl/omicron-unity/releases) and extract it directly into your Assets folder.
 
 CAVE2 is a trademark of the University of Illinois Board of Trustees
